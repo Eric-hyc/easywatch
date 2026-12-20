@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="@dimen/item_height"
+    android:layout_marginBottom="10dp"
+    android:background="@drawable/bg_channel"
+    android:gravity="center_vertical"
+    android:orientation="horizontal"
+    android:paddingLeft="@dimen/item_padding"
+    android:paddingRight="@dimen/item_padding">
+
+    <TextView
+        android:id="@+id/channel_num"
+        android:layout_width="64dp"
+        android:layout_height="wrap_content"
+        android:textColor="@color/name_color"
+        android:textSize="@dimen/channel_num_size"
+        android:textStyle="bold" />
+
+    <TextView
+        android:id="@+id/channel_name"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:textColor="@color/name_color"
+        android:textSize="@dimen/channel_name_size"
+        android:textStyle="bold" />
+
+</LinearLayout>

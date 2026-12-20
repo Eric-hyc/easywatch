@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- 聚焦/选中时文字变深色,与橙色背景形成高对比 -->
+    <item android:state_focused="true" android:color="#10131A" />
+    <item android:state_selected="true" android:color="#10131A" />
+    <item android:color="@color/text_primary" />
+</selector>

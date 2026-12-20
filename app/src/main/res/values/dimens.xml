@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="title_size">40sp</dimen>
+    <dimen name="group_header_size">28sp</dimen>
+    <dimen name="channel_num_size">30sp</dimen>
+    <dimen name="channel_name_size">34sp</dimen>
+    <dimen name="item_height">92dp</dimen>
+    <dimen name="item_padding">24dp</dimen>
+</resources>

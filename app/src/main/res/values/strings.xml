@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">易视TV</string>
+    <string name="channel_list_title">频道列表</string>
+    <string name="press_ok">按 OK 键播放</string>
+    <string name="loading">正在加载频道…</string>
+    <string name="load_failed">联网更新失败,已使用内置频道</string>
+    <string name="play_error">该频道暂时无法播放,请按左右键换台</string>
+    <string name="channel_prev">◀ 上一台</string>
+    <string name="channel_next">下一台 ▶</string>
+    <string name="back_hint">按返回键退出播放</string>
+</resources>

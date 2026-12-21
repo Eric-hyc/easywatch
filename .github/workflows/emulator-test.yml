@@ -1,0 +1,84 @@
+name: 模拟器播放测试
+
+# 触发方式:
+# 1. 「编译 APK」成功完成后自动运行
+# 2. 可手动触发(workflow_dispatch)
+on:
+  workflow_run:
+    workflows: [编译 APK]
+    types: [completed]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  emulator-test:
+    runs-on: ubuntu-latest
+    # 防死循环:整个任务最多 30 分钟
+    timeout-minutes: 30
+    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
+
+    steps:
+      - name: 检出 apk 分支(直接使用已编译好的安装包)
+        uses: actions/checkout@v4
+        with:
+          ref: apk
+
+      # 轻量镜像:android-29 AOSP default(不带 Google 服务,体积小启动快)+ x86_64 + KVM
+      # 防死循环:no-snapshot / no-audio / no-boot-anim,脚本超时 10 分钟
+      - name: 启动模拟器并实测播放
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 29
+          target: default
+          arch: x86_64
+          disable-animations: true
+          emulator-options: -no-window -no-snapshot -noaudio -no-boot-anim -gpu swiftshader_indirect -no-metrics -memory 2048
+          timeout: 10
+          script: |
+            set +e
+            echo "=== 安装 APK ==="
+            adb install -r easywatch.apk
+            echo "=== 启动 App(自动播放第一个频道) ==="
+            adb shell am force-stop com.easywatch.tv
+            adb logcat -c
+            adb shell am start -n com.easywatch.tv/.MainActivity --ez auto_play true
+            sleep 12
+            adb exec-out screencap -p > /tmp/shot_main.png
+            sleep 20
+            adb exec-out screencap -p > /tmp/shot_player.png
+            echo "=== 抓取日志 ==="
+            adb logcat -d -v time > /tmp/logcat.txt
+            adb shell dumpsys activity activities > /tmp/activity.txt
+            adb shell dumpsys media_session > /tmp/media_session.txt
+            echo "=== 当前前台 Activity ==="
+            adb shell dumpsys activity activities | grep -i "mResumedActivity|mFocusedApp" | head -5
+            mkdir -p test-logs
+            cp /tmp/shot_main.png /tmp/shot_player.png /tmp/logcat.txt /tmp/activity.txt /tmp/media_session.txt test-logs/ 2>/dev/null
+            adb emu kill
+            echo "=== 完成 ==="
+
+      - name: 上传测试产物(截图+日志)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: emulator-test-run-${{ github.run_number }}
+          path: test-logs/
+          if-no-files-found: ignore
+
+      - name: 推送测试日志到 logs 分支
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git fetch origin logs || true
+          git checkout -B logs origin/logs 2>/dev/null || git checkout -B logs
+          mkdir -p run-${{ github.run_number }}
+          for f in test-logs/shot_main.png test-logs/shot_player.png test-logs/logcat.txt test-logs/activity.txt test-logs/media_session.txt; do
+            [ -f "$f" ] && cp "$f" run-${{ github.run_number }}/
+          done
+          echo "run=${{ github.run_id }} time=$(date -u +%Y-%m-%dT%H:%M:%SZ)" > run-${{ github.run_number }}/info.txt
+          git add -A
+          git commit -m "模拟器测试日志 run #${{ github.run_number }}" --allow-empty
+          git push origin logs

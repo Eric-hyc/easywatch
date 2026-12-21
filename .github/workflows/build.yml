@@ -11,6 +11,7 @@ permissions:
 jobs:
   build:
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     steps:
       - name: 检出代码
         uses: actions/checkout@v4
@@ -49,16 +50,34 @@ jobs:
               -dname "CN=EasyWatch, OU=TV, O=EasyWatch, C=CN"
           fi
 
-      - name: 编译 Release APK
-        run: gradle assembleRelease --no-daemon
+      - name: 编译 Release APK(失败时把日志推到 logs 分支)
+        run: |
+          gradle assembleRelease --no-daemon --stacktrace > /tmp/gradle.log 2>&1
+          rc=$?
+          tail -80 /tmp/gradle.log
+          if [ $rc -ne 0 ]; then
+            echo "=== 编译失败,推送日志 ==="
+            git config user.name "github-actions[bot]"
+            git config user.email "github-actions[bot]@users.noreply.github.com"
+            git fetch origin logs || true
+            git checkout -B logs origin/logs 2>/dev/null || git checkout -B logs
+            mkdir -p build-errors
+            cp /tmp/gradle.log build-errors/run-${{ github.run_number }}.log
+            git add -A
+            git commit -m "编译失败日志 run #${{ github.run_number }}" --allow-empty
+            git push origin logs || true
+            exit $rc
+          fi
 
       - name: 上传 APK(工作流产物)
+        if: success()
         uses: actions/upload-artifact@v4
         with:
           name: easywatch-apk
           path: app/build/outputs/apk/release/*.apk
 
       - name: 推送 APK 到 apk 分支
+        if: success()
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
@@ -67,5 +86,5 @@ jobs:
           rm -f easywatch.apk
           cp app/build/outputs/apk/release/app-release.apk easywatch.apk
           git add easywatch.apk
-          git commit -m "自动编译 APK (run #${{ github.run_number }})" --allow-empty
+          git commit -m "自动编译 APK (run #${{ github.run_number }}) v1.1" --allow-empty
           git push origin apk

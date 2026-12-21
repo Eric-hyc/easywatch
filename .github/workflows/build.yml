@@ -26,8 +26,18 @@ jobs:
         with:
           gradle-version: '8.7'
 
-      - name: 安装 Android SDK
-        uses: android-actions/setup-android@v3
+      # GitHub 官方运行器已预装 Android SDK,这里只需确保
+      # SDK 34 组件就绪并接受许可(组件缺失时 AGP 会自动补齐)
+      - name: 准备 Android SDK 组件
+        run: |
+          echo "ANDROID_HOME=$ANDROID_HOME"
+          CM="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
+          if [ -x "$CM" ]; then
+            yes | "$CM" --licenses >/dev/null 2>&1 || true
+            "$CM" "platforms;android-34" "build-tools;34.0.0" >/dev/null 2>&1 || true
+          else
+            echo "sdkmanager 不存在,依赖 AGP 自动安装组件"
+          fi
 
       - name: 生成签名密钥
         run: |

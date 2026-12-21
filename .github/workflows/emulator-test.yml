@@ -53,7 +53,7 @@ jobs:
             adb shell dumpsys activity activities > /tmp/activity.txt
             adb shell dumpsys media_session > /tmp/media_session.txt
             echo "=== 当前前台 Activity ==="
-            adb shell dumpsys activity activities | grep -i "mResumedActivity|mFocusedApp" | head -5
+            adb shell dumpsys activity activities | grep -i "mResumedActivity\|mFocusedApp" | head -5
             mkdir -p test-logs
             cp /tmp/shot_main.png /tmp/shot_player.png /tmp/logcat.txt /tmp/activity.txt /tmp/media_session.txt test-logs/ 2>/dev/null
             adb emu kill
@@ -78,7 +78,7 @@ jobs:
           for f in test-logs/shot_main.png test-logs/shot_player.png test-logs/logcat.txt test-logs/activity.txt test-logs/media_session.txt; do
             [ -f "$f" ] && cp "$f" run-${{ github.run_number }}/
           done
-          echo "run=${{ github.run_id }} time=$(date -u +%Y-%m-%dT%H:%M:%SZ)" > run-${{ github.run_number }}/info.txt
+          echo "run=${{ github.run_number }} id=${{ github.run_id }} time=$(date -u +%Y-%m-%dT%H:%M:%SZ)" > run-${{ github.run_number }}/info.txt
           git add -A
           git commit -m "模拟器测试日志 run #${{ github.run_number }}" --allow-empty
           git push origin logs

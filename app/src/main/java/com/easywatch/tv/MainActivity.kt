@@ -15,6 +15,10 @@ import androidx.recyclerview.widget.RecyclerView
  */
 class MainActivity : AppCompatActivity() {
 
+    companion object {
+        const val EXTRA_AUTO_PLAY = "auto_play" // 测试用:自动播放第一个频道
+    }
+
     private lateinit var recycler: RecyclerView
     private lateinit var statusText: TextView
     private val adapter = MainAdapter { channel -> openPlayer(channel) }
@@ -35,6 +39,13 @@ class MainActivity : AppCompatActivity() {
 
         // 2) 后台联网拉取最新清单,成功则自动替换
         refreshRemote()
+
+        // 3) 自动化测试入口:直接播放第一个频道
+        if (intent.getBooleanExtra(EXTRA_AUTO_PLAY, false)) {
+            val flat = ArrayList<Channel>()
+            groups.forEach { g -> g.channels.forEach { flat.add(it) } }
+            if (flat.isNotEmpty()) openPlayer(flat[0])
+        }
     }
 
     private fun refreshRemote() {

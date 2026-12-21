@@ -11,8 +11,8 @@ android {
         applicationId = "com.easywatch.tv"
         minSdk = 21
         targetSdk = 34
-        versionCode = 1
-        versionName = "1.0"
+        versionCode = 2
+        versionName = "1.1"
     }
 
     // 签名:仓库里有 keystore 就用它签名 release;没有则用自动生成的 debug 密钥,
@@ -53,5 +53,9 @@ dependencies {
     // ExoPlayer(Media3):负责视频播放,支持 m3u8 / flv 等直播流
     implementation("androidx.media3:media3-exoplayer:1.3.1")
     implementation("androidx.media3:media3-exoplayer-hls:1.3.1")
+    implementation("androidx.media3:media3-datasource:1.3.1")
     implementation("androidx.media3:media3-ui:1.3.1")
+    // FFmpeg 软解扩展:解码 AC3/EAC3/AAC 等国内电视源常用音轨
+    // (很多安卓设备硬件不支持 AC3,不加这个会直接无法播放)
+    implementation("androidx.media3:media3-decoder-ffmpeg:1.3.1")
 }

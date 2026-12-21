@@ -11,7 +11,10 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.media3.common.MediaItem
 import androidx.media3.common.PlaybackException
 import androidx.media3.common.Player
+import androidx.media3.datasource.DefaultHttpDataSource
+import androidx.media3.exoplayer.DefaultRenderersFactory
 import androidx.media3.exoplayer.ExoPlayer
+import androidx.media3.exoplayer.source.DefaultMediaSourceFactory
 import androidx.media3.ui.PlayerView
 
 /**
@@ -26,6 +29,10 @@ class PlayerActivity : AppCompatActivity() {
     companion object {
         const val EXTRA_CHANNELS = "channels"
         const val EXTRA_INDEX = "index"
+
+        /** 浏览器 UA:国内不少直播 CDN 会拦截播放器默认 UA */
+        private const val UA = "Mozilla/5.0 (Linux; Android 13) " +
+                "AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0 Mobile Safari/537.36"
     }
 
     private lateinit var playerView: PlayerView
@@ -57,7 +64,21 @@ class PlayerActivity : AppCompatActivity() {
             return
         }
 
-        player = ExoPlayer.Builder(this).build()
+        // HTTP 数据源:浏览器 UA + 允许跨协议重定向(cmvideo 等源返回 302)
+        val httpDataSource = DefaultHttpDataSource.Factory()
+            .setUserAgent(UA)
+            .setAllowCrossProtocolRedirects(true)
+            .setConnectTimeoutMs(10_000)
+            .setReadTimeoutMs(15_000)
+
+        // 优先用 FFmpeg 扩展解码音轨(解决 AC3/EAC3 无声/无法播放)
+        val renderersFactory = DefaultRenderersFactory(this)
+            .setExtensionRendererMode(DefaultRenderersFactory.EXTENSION_RENDERER_MODE_PREFER)
+
+        player = ExoPlayer.Builder(this)
+            .setMediaSourceFactory(DefaultMediaSourceFactory(httpDataSource))
+            .setRenderersFactory(renderersFactory)
+            .build()
         playerView.player = player
         playerView.useController = false // 电视遥控器操作,不显示屏幕控制条
 

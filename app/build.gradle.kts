@@ -55,7 +55,6 @@ dependencies {
     implementation("androidx.media3:media3-exoplayer-hls:1.3.1")
     implementation("androidx.media3:media3-datasource:1.3.1")
     implementation("androidx.media3:media3-ui:1.3.1")
-    // FFmpeg 软解扩展:解码 AC3/EAC3/AAC 等国内电视源常用音轨
-    // (很多安卓设备硬件不支持 AC3,不加这个会直接无法播放)
-    implementation("androidx.media3:media3-decoder-ffmpeg:1.3.1")
+    // 注意:media3-decoder-ffmpeg 未发布到 Maven(需自行编译 FFmpeg),
+    // 因此不直接添加依赖;如确需软解 AC3,后续用预编译 AAR 方式引入
 }

@@ -12,11 +12,15 @@ on:
 permissions:
   contents: write
 
+concurrency:
+  group: emulator-test
+  cancel-in-progress: true
+
 jobs:
   emulator-test:
     runs-on: ubuntu-latest
-    # 防死循环:整个任务最多 30 分钟
-    timeout-minutes: 30
+    # 防死循环:整个任务最多 25 分钟
+    timeout-minutes: 25
     if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
 
     steps:
@@ -25,46 +29,90 @@ jobs:
         with:
           ref: apk
 
-      # 轻量镜像:android-29 AOSP default(不带 Google 服务,体积小启动快)+ x86_64 + KVM
-      # 防死循环:no-snapshot / no-audio / no-boot-anim,脚本超时 10 分钟
-      - name: 启动模拟器并实测播放
-        uses: reactivecircus/android-emulator-runner@v2
+      - name: 安装 JDK 17(avdmanager/sdkmanager 需要)
+        uses: actions/setup-java@v4
         with:
-          api-level: 29
-          target: default
-          arch: x86_64
-          disable-animations: true
-          emulator-options: -no-window -no-snapshot -noaudio -no-boot-anim -gpu swiftshader_indirect -no-metrics -memory 2048
-          timeout: 10
-          script: |
-            set +e
-            echo "=== 安装 APK ==="
-            adb install -r easywatch.apk
-            echo "=== 启动 App(自动播放第一个频道) ==="
-            adb shell am force-stop com.easywatch.tv
-            adb logcat -c
-            adb shell am start -n com.easywatch.tv/.MainActivity --ez auto_play true
-            sleep 12
-            adb exec-out screencap -p > /tmp/shot_main.png
-            sleep 20
-            adb exec-out screencap -p > /tmp/shot_player.png
-            echo "=== 抓取日志 ==="
-            adb logcat -d -v time > /tmp/logcat.txt
-            adb shell dumpsys activity activities > /tmp/activity.txt
-            adb shell dumpsys media_session > /tmp/media_session.txt
-            echo "=== 当前前台 Activity ==="
-            adb shell dumpsys activity activities | grep -i "mResumedActivity\|mFocusedApp" | head -5
-            mkdir -p test-logs
-            cp /tmp/shot_main.png /tmp/shot_player.png /tmp/logcat.txt /tmp/activity.txt /tmp/media_session.txt test-logs/ 2>/dev/null
-            adb emu kill
-            echo "=== 完成 ==="
+          distribution: temurin
+          java-version: '17'
+
+      - name: 环境检查(写日志)
+        run: |
+          mkdir -p /tmp/logs
+          {
+            echo "=== 系统 ==="; uname -a; nproc; free -h
+            echo "=== KVM ==="; ls -l /dev/kvm 2>&1
+            echo "=== JAVA ==="; java -version 2>&1 | head -2
+            echo "=== ANDROID_HOME=$ANDROID_HOME ==="; ls $ANDROID_HOME 2>&1 | head -10
+            echo "=== cmdline-tools ==="; ls $ANDROID_HOME/cmdline-tools/latest/bin 2>/dev/null | head -5
+            echo "=== emulator ==="; ls -l $ANDROID_HOME/emulator/emulator 2>&1
+          } > /tmp/logs/env.txt 2>&1
+          cat /tmp/logs/env.txt
+
+      - name: 安装轻量系统镜像(android-29 default x86_64)
+        run: |
+          SDKM="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
+          timeout 240 "$SDKM" "system-images;android-29;default;x86_64" > /tmp/logs/sdk.log 2>&1
+          echo "sdkmanager exit=$?" >> /tmp/logs/sdk.log
+          tail -5 /tmp/logs/sdk.log
+          echo no | timeout 60 "$ANDROID_HOME/cmdline-tools/latest/bin/avdmanager" \
+            create avd -n test -k "system-images;android-29;default;x86_64" -f > /tmp/logs/avd.log 2>&1
+          echo "avd exit=$?" >> /tmp/logs/avd.log
+          cat /tmp/logs/avd.log | tail -5
+
+      - name: 启动模拟器(防死循环:boot 最多等 5 分钟)
+        run: |
+          ADB="$ANDROID_HOME/platform-tools/adb"
+          "$ANDROID_HOME/emulator/emulator" -avd test \
+            -no-window -no-audio -no-boot-anim -no-snapshot \
+            -gpu swiftshader_indirect -no-metrics -memory 2048 > /tmp/logs/emu.log 2>&1 &
+          EMUPID=$!
+          echo "emulator pid=$EMUPID" > /tmp/logs/boot.log
+          timeout 300 "$ADB" wait-for-device || echo "WAIT_FOR_DEVICE 超时" >> /tmp/logs/boot.log
+          OK=""
+          for i in $(seq 1 60); do
+            B=$("$ADB" shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')
+            if [ "$B" = "1" ]; then echo "BOOT_OK 耗时约 $((i*5)) 秒" >> /tmp/logs/boot.log; OK=1; break; fi
+            sleep 5
+          done
+          echo "boot_completed=$("$ADB" shell getprop sys.boot_completed 2>/dev/null)" >> /tmp/logs/boot.log
+          "$ADB" shell getprop ro.product.cpu.abi >> /tmp/logs/boot.log 2>&1
+          if [ -z "$OK" ]; then
+            echo "BOOT_FAILED" >> /tmp/logs/boot.log
+            tail -30 /tmp/logs/emu.log >> /tmp/logs/boot.log
+          fi
+          cat /tmp/logs/boot.log
+
+      - name: 安装 APK 并实测播放
+        run: |
+          ADB="$ANDROID_HOME/platform-tools/adb"
+          set +e
+          echo "=== 安装 APK ===" | tee /tmp/logs/test.log
+          timeout 120 "$ADB" install -r easywatch.apk >> /tmp/logs/test.log 2>&1
+          echo "install exit=$?" >> /tmp/logs/test.log
+          echo "=== 启动 App(自动播放第一个频道) ===" | tee -a /tmp/logs/test.log
+          "$ADB" shell am force-stop com.easywatch.tv
+          "$ADB" logcat -c
+          timeout 30 "$ADB" shell am start -n com.easywatch.tv/.MainActivity --ez auto_play true >> /tmp/logs/test.log 2>&1
+          echo "am start exit=$?" >> /tmp/logs/test.log
+          sleep 12
+          "$ADB" exec-out screencap -p > /tmp/logs/shot_main.png
+          sleep 20
+          "$ADB" exec-out screencap -p > /tmp/logs/shot_player.png
+          echo "=== 前台 Activity ===" | tee -a /tmp/logs/test.log
+          "$ADB" shell dumpsys activity activities | grep -i "mResumedActivity\|mFocusedApp" | tee -a /tmp/logs/test.log
+          echo "=== 抓取 logcat ===" | tee -a /tmp/logs/test.log
+          timeout 60 "$ADB" logcat -d -v time > /tmp/logs/logcat.txt 2>&1
+          "$ADB" shell dumpsys activity activities > /tmp/logs/activity.txt 2>&1
+          "$ADB" emu kill 2>/dev/null
+          echo "=== 完成 ===" | tee -a /tmp/logs/test.log
+          ls -la /tmp/logs/
 
       - name: 上传测试产物(截图+日志)
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: emulator-test-run-${{ github.run_number }}
-          path: test-logs/
+          path: /tmp/logs/
           if-no-files-found: ignore
 
       - name: 推送测试日志到 logs 分支
@@ -75,10 +123,8 @@ jobs:
           git fetch origin logs || true
           git checkout -B logs origin/logs 2>/dev/null || git checkout -B logs
           mkdir -p run-${{ github.run_number }}
-          for f in test-logs/shot_main.png test-logs/shot_player.png test-logs/logcat.txt test-logs/activity.txt test-logs/media_session.txt; do
-            [ -f "$f" ] && cp "$f" run-${{ github.run_number }}/
-          done
+          cp -f /tmp/logs/* run-${{ github.run_number }}/ 2>/dev/null || true
           echo "run=${{ github.run_number }} id=${{ github.run_id }} time=$(date -u +%Y-%m-%dT%H:%M:%SZ)" > run-${{ github.run_number }}/info.txt
           git add -A
           git commit -m "模拟器测试日志 run #${{ github.run_number }}" --allow-empty
-          git push origin logs
+          git push origin logs || true

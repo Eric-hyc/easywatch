@@ -35,8 +35,11 @@ jobs:
           distribution: temurin
           java-version: '17'
 
+      # 注意:GitHub Actions 默认 bash -e,任何一条命令非零都会中断步骤,
+      # 因此每个 run 步骤开头都加 set +e,靠日志判断结果
       - name: 环境检查(写日志)
         run: |
+          set +e
           mkdir -p /tmp/logs
           {
             echo "=== 系统 ==="; uname -a; nproc; free -h
@@ -50,6 +53,7 @@ jobs:
 
       - name: 安装模拟器+轻量系统镜像(android-29 default x86_64)
         run: |
+          set +e
           SDKM="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
           # 运行器预装 SDK 没有 emulator,必须先装(还有轻量系统镜像)
           timeout 300 "$SDKM" "emulator" "system-images;android-29;default;x86_64" > /tmp/logs/sdk.log 2>&1
@@ -63,9 +67,10 @@ jobs:
 
       - name: 启动模拟器(防死循环:boot 最多等 5 分钟)
         run: |
+          set +e
           ADB="$ANDROID_HOME/platform-tools/adb"
           if [ ! -x "$ANDROID_HOME/emulator/emulator" ]; then
-            echo "EMULATOR 未安装" >> /tmp/logs/boot.log
+            echo "EMULATOR 未安装" > /tmp/logs/boot.log
             exit 1
           fi
           "$ANDROID_HOME/emulator/emulator" -avd test \
@@ -90,8 +95,8 @@ jobs:
 
       - name: 安装 APK 并实测播放
         run: |
-          ADB="$ANDROID_HOME/platform-tools/adb"
           set +e
+          ADB="$ANDROID_HOME/platform-tools/adb"
           echo "=== 安装 APK ===" | tee /tmp/logs/test.log
           timeout 120 "$ADB" install -r easywatch.apk >> /tmp/logs/test.log 2>&1
           echo "install exit=$?" >> /tmp/logs/test.log
@@ -124,6 +129,7 @@ jobs:
       - name: 推送测试日志到 logs 分支
         if: always()
         run: |
+          set +e
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git fetch origin logs || true

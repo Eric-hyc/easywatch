@@ -43,17 +43,19 @@ jobs:
             echo "=== KVM ==="; ls -l /dev/kvm 2>&1
             echo "=== JAVA ==="; java -version 2>&1 | head -2
             echo "=== ANDROID_HOME=$ANDROID_HOME ==="; ls $ANDROID_HOME 2>&1 | head -10
-            echo "=== cmdline-tools ==="; ls $ANDROID_HOME/cmdline-tools/latest/bin 2>/dev/null | head -5
-            echo "=== emulator ==="; ls -l $ANDROID_HOME/emulator/emulator 2>&1
+            echo "=== cmdline-tools ==="; ls $ANDROID_HOME/cmdline-tools/latest/bin 2>/dev/null | head -8
+            echo "=== emulator(安装前) ==="; ls -l $ANDROID_HOME/emulator/emulator 2>&1
           } > /tmp/logs/env.txt 2>&1
           cat /tmp/logs/env.txt
 
-      - name: 安装轻量系统镜像(android-29 default x86_64)
+      - name: 安装模拟器+轻量系统镜像(android-29 default x86_64)
         run: |
           SDKM="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
-          timeout 240 "$SDKM" "system-images;android-29;default;x86_64" > /tmp/logs/sdk.log 2>&1
+          # 运行器预装 SDK 没有 emulator,必须先装(还有轻量系统镜像)
+          timeout 300 "$SDKM" "emulator" "system-images;android-29;default;x86_64" > /tmp/logs/sdk.log 2>&1
           echo "sdkmanager exit=$?" >> /tmp/logs/sdk.log
-          tail -5 /tmp/logs/sdk.log
+          tail -8 /tmp/logs/sdk.log
+          ls -l $ANDROID_HOME/emulator/emulator >> /tmp/logs/sdk.log 2>&1
           echo no | timeout 60 "$ANDROID_HOME/cmdline-tools/latest/bin/avdmanager" \
             create avd -n test -k "system-images;android-29;default;x86_64" -f > /tmp/logs/avd.log 2>&1
           echo "avd exit=$?" >> /tmp/logs/avd.log
@@ -62,6 +64,10 @@ jobs:
       - name: 启动模拟器(防死循环:boot 最多等 5 分钟)
         run: |
           ADB="$ANDROID_HOME/platform-tools/adb"
+          if [ ! -x "$ANDROID_HOME/emulator/emulator" ]; then
+            echo "EMULATOR 未安装" >> /tmp/logs/boot.log
+            exit 1
+          fi
           "$ANDROID_HOME/emulator/emulator" -avd test \
             -no-window -no-audio -no-boot-anim -no-snapshot \
             -gpu swiftshader_indirect -no-metrics -memory 2048 > /tmp/logs/emu.log 2>&1 &

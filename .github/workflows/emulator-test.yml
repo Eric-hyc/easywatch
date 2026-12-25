@@ -45,7 +45,10 @@ jobs:
             echo "=== 系统 ==="; uname -a; nproc; free -h
             echo "=== KVM ==="; ls -l /dev/kvm 2>&1
             echo "=== JAVA ==="; java -version 2>&1 | head -2
-            echo "=== ANDROID_HOME=$ANDROID_HOME ==="; ls $ANDROID_HOME 2>&1 | head -10
+            echo "=== HOME=$HOME ==="
+            echo "=== ANDROID_HOME=$ANDROID_HOME ==="
+            echo "=== ANDROID_AVD_HOME=$ANDROID_AVD_HOME ==="
+            echo "=== ANDROID_SDK_HOME=$ANDROID_SDK_HOME ==="
             echo "=== cmdline-tools ==="; ls $ANDROID_HOME/cmdline-tools/latest/bin 2>/dev/null | head -8
             echo "=== emulator(安装前) ==="; ls -l $ANDROID_HOME/emulator/emulator 2>&1
           } > /tmp/logs/env.txt 2>&1
@@ -58,26 +61,43 @@ jobs:
           # 运行器预装 SDK 没有 emulator,必须先装(还有轻量系统镜像)
           timeout 300 "$SDKM" "emulator" "system-images;android-29;default;x86_64" > /tmp/logs/sdk.log 2>&1
           echo "sdkmanager exit=$?" >> /tmp/logs/sdk.log
-          tail -8 /tmp/logs/sdk.log
+          tail -6 /tmp/logs/sdk.log
           ls -l $ANDROID_HOME/emulator/emulator >> /tmp/logs/sdk.log 2>&1
+          ls $ANDROID_HOME/system-images/android-29/default/ >> /tmp/logs/sdk.log 2>&1
+
+      - name: 创建 AVD(强制 ANDROID_AVD_HOME,启动前验证)
+        run: |
+          set +e
+          # 显式指定 AVD 目录并通过 $GITHUB_ENV 传给后续步骤(步骤间环境不共享)
+          export ANDROID_AVD_HOME="$HOME/.android/avd"
+          echo "ANDROID_AVD_HOME=$ANDROID_AVD_HOME" >> $GITHUB_ENV
           echo no | timeout 60 "$ANDROID_HOME/cmdline-tools/latest/bin/avdmanager" \
-            create avd -n test -k "system-images;android-29;default;x86_64" -f > /tmp/logs/avd.log 2>&1
+            create avd -n test -k "system-images;android-29;default;x86_64" -f \
+            -p "$ANDROID_AVD_HOME/test.avd" > /tmp/logs/avd.log 2>&1
           echo "avd exit=$?" >> /tmp/logs/avd.log
-          cat /tmp/logs/avd.log | tail -5
+          echo "=== AVD 目录 ===" >> /tmp/logs/avd.log
+          ls -la "$ANDROID_AVD_HOME/" >> /tmp/logs/avd.log 2>&1
+          echo "=== avdmanager list avd ===" >> /tmp/logs/avd.log
+          "$ANDROID_HOME/cmdline-tools/latest/bin/avdmanager" list avd >> /tmp/logs/avd.log 2>&1
+          echo "=== emulator -list-avds ===" >> /tmp/logs/avd.log
+          "$ANDROID_HOME/emulator/emulator" -list-avds >> /tmp/logs/avd.log 2>&1
+          cat /tmp/logs/avd.log
 
       - name: 启动模拟器(防死循环:boot 最多等 5 分钟)
         run: |
           set +e
           ADB="$ANDROID_HOME/platform-tools/adb"
+          echo "ANDROID_AVD_HOME=$ANDROID_AVD_HOME" > /tmp/logs/boot.log
+          "$ANDROID_HOME/emulator/emulator" -list-avds >> /tmp/logs/boot.log 2>&1
           if [ ! -x "$ANDROID_HOME/emulator/emulator" ]; then
-            echo "EMULATOR 未安装" > /tmp/logs/boot.log
+            echo "EMULATOR 未安装" >> /tmp/logs/boot.log
             exit 1
           fi
           "$ANDROID_HOME/emulator/emulator" -avd test \
             -no-window -no-audio -no-boot-anim -no-snapshot \
             -gpu swiftshader_indirect -no-metrics -memory 2048 > /tmp/logs/emu.log 2>&1 &
           EMUPID=$!
-          echo "emulator pid=$EMUPID" > /tmp/logs/boot.log
+          echo "emulator pid=$EMUPID" >> /tmp/logs/boot.log
           timeout 300 "$ADB" wait-for-device || echo "WAIT_FOR_DEVICE 超时" >> /tmp/logs/boot.log
           OK=""
           for i in $(seq 1 60); do
@@ -89,7 +109,7 @@ jobs:
           "$ADB" shell getprop ro.product.cpu.abi >> /tmp/logs/boot.log 2>&1
           if [ -z "$OK" ]; then
             echo "BOOT_FAILED" >> /tmp/logs/boot.log
-            tail -30 /tmp/logs/emu.log >> /tmp/logs/boot.log
+            tail -40 /tmp/logs/emu.log >> /tmp/logs/boot.log
           fi
           cat /tmp/logs/boot.log
 

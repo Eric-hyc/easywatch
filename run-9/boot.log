@@ -1,0 +1,11 @@
+ANDROID_AVD_HOME=/home/runner/.android/avd
+emulator pid=2654
+WAIT_FOR_DEVICE 超时
+boot_completed=
+adb: no devices/emulators found
+BOOT_FAILED
+INFO         | Android emulator version 37.3.10.0 (build_id 16970787) (CL:N/A)
+INFO         | Graphics backend: gfxstream
+ERROR        | Unknown AVD name [test], use -list-avds to see valid list.
+ERROR        | ANDROID_AVD_HOME is defined but there is no file test.ini in $ANDROID_AVD_HOME
+ERROR        | (Note: Directories are searched in the order $ANDROID_AVD_HOME, $ANDROID_SDK_HOME/avd and $HOME/.android/avd)

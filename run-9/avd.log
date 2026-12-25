@@ -1,0 +1,10 @@
+Loading local repository...                                                     [=========                              ] 25% Loading local repository...       Auto-selecting single ABI x86_64
+Do you wish to create a custom hardware profile? [no] avd exit=0
+=== AVD 目录 ===
+total 12
+drwxr-xr-x 3 runner runner 4096 Dec 25 11:51 .
+drwxr-xr-x 3 runner runner 4096 Dec 25 11:51 ..
+drwxr-xr-x 2 runner runner 4096 Dec 25 11:51 test.avd
+=== avdmanager list avd ===
+Available Android Virtual Devices:
+=== emulator -list-avds ===

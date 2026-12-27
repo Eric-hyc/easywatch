@@ -1,0 +1,11 @@
+=== 安装 APK ===
+Performing Streamed Install
+Success
+install exit=0
+=== 启动 App(自动播放第一个频道) ===
+Starting: Intent { cmp=com.easywatch.tv/.MainActivity (has extras) }
+am start exit=0
+=== 前台 Activity ===
+    mResumedActivity: ActivityRecord{d30c85a u0 com.easywatch.tv/.PlayerActivity t6}
+=== 抓取 logcat ===
+=== 完成 ===

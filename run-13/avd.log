@@ -1,0 +1,28 @@
+Loading local repository...                                                     [=========                              ] 25% Loading local repository...       Auto-selecting single ABI x86_64
+Do you wish to create a custom hardware profile? [no] avd exit=0
+=== test.ini ===
+avd.ini.encoding=UTF-8
+path=/home/runner/.android/avd/test.avd
+path.rel=test.avd
+target=android-29
+=== test.avd 内容 ===
+total 1036
+drwxr-xr-x 2 runner runner    4096 Dec 27 11:20 .
+drwxr-xr-x 3 runner runner    4096 Dec 27 11:20 ..
+-rw-r--r-- 1 runner runner    3503 Dec 27 11:20 config.ini
+-rw-r--r-- 1 runner runner 1048576 Dec 27 11:19 userdata.img
+=== AVD 目录 ===
+total 16
+drwxr-xr-x 3 runner runner 4096 Dec 27 11:20 .
+drwxr-xr-x 3 runner runner 4096 Dec 27 11:20 ..
+drwxr-xr-x 2 runner runner 4096 Dec 27 11:20 test.avd
+-rw-r--r-- 1 runner runner   99 Dec 27 11:20 test.ini
+=== avdmanager list avd ===
+Available Android Virtual Devices:
+    Name: test
+    Path: /home/runner/.android/avd/test.avd
+  Target: Default Android System Image
+          Based on: Android 10.0 ("Q") Tag/ABI: default/x86_64
+  Sdcard: 512 MB
+=== emulator -list-avds ===
+test

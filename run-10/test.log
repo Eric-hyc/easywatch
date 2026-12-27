@@ -1,0 +1,4 @@
+=== 安装 APK ===
+adb: no devices/emulators found
+install exit=1
+=== 启动 App(自动播放第一个频道) ===

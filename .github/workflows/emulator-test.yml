@@ -94,6 +94,16 @@ jobs:
           "$ANDROID_HOME/emulator/emulator" -list-avds >> /tmp/logs/avd.log 2>&1
           cat /tmp/logs/avd.log
 
+      - name: 开启 KVM 权限(运行器用户不在 kvm 组)
+        run: |
+          set +e
+          ls -l /dev/kvm > /tmp/logs/kvm.log 2>&1
+          id >> /tmp/logs/kvm.log 2>&1
+          sudo chmod 666 /dev/kvm >> /tmp/logs/kvm.log 2>&1
+          sudo usermod -aG kvm $USER >> /tmp/logs/kvm.log 2>&1
+          ls -l /dev/kvm >> /tmp/logs/kvm.log 2>&1
+          cat /tmp/logs/kvm.log
+
       - name: 启动模拟器(防死循环:boot 最多等 5 分钟)
         run: |
           set +e

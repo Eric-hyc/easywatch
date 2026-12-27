@@ -75,6 +75,17 @@ jobs:
             create avd -n test -k "system-images;android-29;default;x86_64" -f \
             -p "$ANDROID_AVD_HOME/test.avd" > /tmp/logs/avd.log 2>&1
           echo "avd exit=$?" >> /tmp/logs/avd.log
+          # avdmanager 有时不写 test.ini(只建数据目录),手动补写指针文件
+          {
+            echo "avd.ini.encoding=UTF-8"
+            echo "path=$ANDROID_AVD_HOME/test.avd"
+            echo "path.rel=test.avd"
+            echo "target=android-29"
+          } > "$ANDROID_AVD_HOME/test.ini"
+          echo "=== test.ini ===" >> /tmp/logs/avd.log
+          cat "$ANDROID_AVD_HOME/test.ini" >> /tmp/logs/avd.log
+          echo "=== test.avd 内容 ===" >> /tmp/logs/avd.log
+          ls -la "$ANDROID_AVD_HOME/test.avd/" >> /tmp/logs/avd.log 2>&1
           echo "=== AVD 目录 ===" >> /tmp/logs/avd.log
           ls -la "$ANDROID_AVD_HOME/" >> /tmp/logs/avd.log 2>&1
           echo "=== avdmanager list avd ===" >> /tmp/logs/avd.log

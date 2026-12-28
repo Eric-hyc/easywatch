@@ -14,9 +14,13 @@ import java.net.URL
  */
 object ChannelStore {
 
-    /** 远程清单地址:优先 jsDelivr CDN(国内访问稳定),失败再试 GitHub 直链 */
+    /** 远程清单地址:多个备用通道,依次尝试(国内 jsDelivr 主域名不稳定,多备几路) */
     private val REMOTE_URLS = arrayOf(
         "https://cdn.jsdelivr.net/gh/Eric-hyc/easywatch@main/channels.json",
+        "https://testingcf.jsdelivr.net/gh/Eric-hyc/easywatch@main/channels.json",
+        "https://gcore.jsdelivr.net/gh/Eric-hyc/easywatch@main/channels.json",
+        "https://ghproxy.net/https://raw.githubusercontent.com/Eric-hyc/easywatch/main/channels.json",
+        "https://gh-proxy.com/https://raw.githubusercontent.com/Eric-hyc/easywatch/main/channels.json",
         "https://raw.githubusercontent.com/Eric-hyc/easywatch/main/channels.json"
     )
 

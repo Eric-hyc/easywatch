@@ -8,6 +8,10 @@ on:
 permissions:
   contents: write
 
+concurrency:
+  group: build-apk
+  cancel-in-progress: false
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -86,5 +90,13 @@ jobs:
           rm -f easywatch.apk
           cp app/build/outputs/apk/release/app-release.apk easywatch.apk
           git add easywatch.apk
-          git commit -m "自动编译 APK (run #${{ github.run_number }}) v1.1" --allow-empty
-          git push origin apk
+          git commit -m "自动编译 APK (run #${{ github.run_number }})" --allow-empty
+          # 并发时 push 可能被拒,重试 + rebase
+          ok=""
+          for i in 1 2 3 4 5; do
+            if git push origin apk; then ok=1; break; fi
+            echo "push 被拒,rebase 后重试 $i"
+            git pull --rebase origin apk || true
+            sleep 5
+          done
+          [ -n "$ok" ] || exit 1

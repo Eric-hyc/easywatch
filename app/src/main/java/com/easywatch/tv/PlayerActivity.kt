@@ -1,6 +1,5 @@
 package com.easywatch.tv
 
-import android.content.Intent
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
@@ -23,6 +22,9 @@ import androidx.media3.ui.PlayerView
  * - 左右键(或遥控器 CH+/CH-)换台
  * - 返回键退出
  * - 当前频道所有地址都失败时,自动提示换台
+ *
+ * 播放策略:有实时解析 ID(api)时先去接口现取新鲜地址,
+ * 取不到或播放失败就依次尝试静态清单里的备选地址。
  */
 class PlayerActivity : AppCompatActivity() {
 
@@ -32,7 +34,7 @@ class PlayerActivity : AppCompatActivity() {
 
         /** 浏览器 UA:国内不少直播 CDN 会拦截播放器默认 UA */
         private const val UA = "Mozilla/5.0 (Linux; Android 13) " +
-                "AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0 Mobile Safari/537.36"
+            "AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0 Mobile Safari/537.36"
     }
 
     private lateinit var playerView: PlayerView
@@ -43,6 +45,7 @@ class PlayerActivity : AppCompatActivity() {
     private var channels: List<Channel> = emptyList()
     private var index = 0
     private var urlIndex = 0
+    private var playToken = 0 // 换台时递增,防止旧解析结果串到新频道
     private val handler = Handler(Looper.getMainLooper())
     private val hideOverlayRunnable = Runnable { overlay.visibility = View.GONE }
 
@@ -64,14 +67,13 @@ class PlayerActivity : AppCompatActivity() {
             return
         }
 
-        // HTTP 数据源:浏览器 UA + 允许跨协议重定向(cmvideo 等源返回 302)
+        // HTTP 数据源:浏览器 UA + 允许跨协议重定向(部分源返回 302)
         val httpDataSource = DefaultHttpDataSource.Factory()
             .setUserAgent(UA)
             .setAllowCrossProtocolRedirects(true)
             .setConnectTimeoutMs(10_000)
             .setReadTimeoutMs(15_000)
 
-        // 优先用 FFmpeg 扩展解码音轨(解决 AC3/EAC3 无声/无法播放)
         val renderersFactory = DefaultRenderersFactory(this)
             .setExtensionRendererMode(DefaultRenderersFactory.EXTENSION_RENDERER_MODE_PREFER)
 
@@ -95,7 +97,7 @@ class PlayerActivity : AppCompatActivity() {
         playChannel(index, 0)
     }
 
-    /** 播放第 idx 个频道的第 urlIdx 个地址 */
+    /** 播放第 idx 个频道的第 urlIdx 个地址;urlIdx==0 时先尝试 API 现场解析 */
     private fun playChannel(idx: Int, urlIdx: Int) {
         if (idx < 0 || idx >= channels.size) return
         index = idx
@@ -107,10 +109,29 @@ class PlayerActivity : AppCompatActivity() {
         }
         nameText.text = channel.name
         hintText.text = getString(R.string.channel_prev) + "   " +
-                getString(R.string.channel_next) + "   " +
-                getString(R.string.back_hint)
+            getString(R.string.channel_next) + "   " +
+            getString(R.string.back_hint)
         overlay.visibility = View.VISIBLE
-        player?.setMediaItem(MediaItem.fromUri(channel.urls[urlIdx]))
+
+        val api = channel.api
+        if (urlIdx == 0 && api != null) {
+            val myToken = ++playToken
+            Thread {
+                val resolved = LiveApi.resolve(api)
+                handler.post {
+                    if (myToken == playToken && index == idx) {
+                        if (resolved != null) playUrl(resolved)
+                        else playUrl(channel.urls[0])
+                    }
+                }
+            }.start()
+        } else {
+            playUrl(channel.urls[urlIdx])
+        }
+    }
+
+    private fun playUrl(url: String) {
+        player?.setMediaItem(MediaItem.fromUri(url))
         player?.prepare()
         player?.playWhenReady = true
     }

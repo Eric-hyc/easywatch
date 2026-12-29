@@ -65,7 +65,10 @@ object ChannelStore {
                     val u = urlArr.getString(k).trim()
                     if (u.isNotEmpty()) urls.add(u)
                 }
-                if (urls.isNotEmpty()) list.add(Channel(c.getString("name").trim(), urls))
+                if (urls.isNotEmpty()) {
+                    val api = if (c.has("api")) c.optString("api").takeIf { it.isNotEmpty() } else null
+                    list.add(Channel(c.getString("name").trim(), urls, api))
+                }
             }
             if (list.isNotEmpty()) groups.add(ChannelGroup(g.getString("name").trim(), list))
         }

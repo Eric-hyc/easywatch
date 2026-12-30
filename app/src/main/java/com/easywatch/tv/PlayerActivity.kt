@@ -11,6 +11,7 @@ import androidx.media3.common.MediaItem
 import androidx.media3.common.PlaybackException
 import androidx.media3.common.Player
 import androidx.media3.datasource.DefaultHttpDataSource
+import androidx.media3.datasource.HttpDataSource
 import androidx.media3.exoplayer.DefaultRenderersFactory
 import androidx.media3.exoplayer.ExoPlayer
 import androidx.media3.exoplayer.source.DefaultMediaSourceFactory
@@ -41,6 +42,7 @@ class PlayerActivity : AppCompatActivity() {
     private lateinit var overlay: View
     private lateinit var nameText: TextView
     private lateinit var hintText: TextView
+    private lateinit var statusText: TextView
     private var player: ExoPlayer? = null
     private var channels: List<Channel> = emptyList()
     private var index = 0
@@ -57,6 +59,7 @@ class PlayerActivity : AppCompatActivity() {
         overlay = findViewById(R.id.overlay)
         nameText = findViewById(R.id.channel_name)
         hintText = findViewById(R.id.nav_hint)
+        statusText = findViewById(R.id.status_text)
         playerView.keepScreenOn = true
 
         @Suppress("UNCHECKED_CAST")
@@ -71,8 +74,8 @@ class PlayerActivity : AppCompatActivity() {
         val httpDataSource = DefaultHttpDataSource.Factory()
             .setUserAgent(UA)
             .setAllowCrossProtocolRedirects(true)
-            .setConnectTimeoutMs(10_000)
-            .setReadTimeoutMs(15_000)
+            .setConnectTimeoutMs(6_000)
+            .setReadTimeoutMs(10_000)
 
         val renderersFactory = DefaultRenderersFactory(this)
             .setExtensionRendererMode(DefaultRenderersFactory.EXTENSION_RENDERER_MODE_PREFER)
@@ -86,6 +89,7 @@ class PlayerActivity : AppCompatActivity() {
 
         player?.addListener(object : Player.Listener {
             override fun onPlayerError(error: PlaybackException) {
+                statusText.text = "地址失败:" + errorReason(error) + ",尝试下一个…"
                 tryNextUrl()
             }
 
@@ -115,17 +119,24 @@ class PlayerActivity : AppCompatActivity() {
 
         val api = channel.api
         if (urlIdx == 0 && api != null) {
+            statusText.text = "正在获取播放地址…"
             val myToken = ++playToken
             Thread {
                 val resolved = LiveApi.resolve(api)
                 handler.post {
                     if (myToken == playToken && index == idx) {
-                        if (resolved != null) playUrl(resolved)
-                        else playUrl(channel.urls[0])
+                        if (resolved != null) {
+                            statusText.text = "正在连接…"
+                            playUrl(resolved)
+                        } else {
+                            statusText.text = "接口不可用,换备用地址…"
+                            playUrl(channel.urls[0])
+                        }
                     }
                 }
             }.start()
         } else {
+            statusText.text = "正在连接…"
             playUrl(channel.urls[urlIdx])
         }
     }
@@ -149,8 +160,29 @@ class PlayerActivity : AppCompatActivity() {
     private fun showPlayError() {
         nameText.text = getString(R.string.play_error)
         hintText.text = getString(R.string.channel_prev) + "   " + getString(R.string.channel_next)
+        statusText.text = "已尝试全部地址"
         overlay.visibility = View.VISIBLE
         player?.stop()
+    }
+
+    /** 把播放错误转成老人看得懂的话 */
+    private fun errorReason(error: PlaybackException): String {
+        val cause = error.cause
+        if (cause is HttpDataSource.InvalidResponseCodeException) {
+            return "服务器拒绝(${cause.responseCode})"
+        }
+        if (cause is HttpDataSource.HttpDataSourceException) {
+            return "网络异常"
+        }
+        return when (error.errorCode) {
+            PlaybackException.ERROR_CODE_IO_TIMEOUT -> "连接超时"
+            PlaybackException.ERROR_CODE_IO_NETWORK_CONNECTION_FAILED -> "网络连接失败"
+            PlaybackException.ERROR_CODE_IO_BAD_HTTP_STATUS_CODE -> "服务器拒绝"
+            PlaybackException.ERROR_CODE_PARSING_MANIFEST_MALFORMED -> "地址无效"
+            PlaybackException.ERROR_CODE_DECODER_INIT_FAILED,
+            PlaybackException.ERROR_CODE_DECODER_QUERY_FAILED -> "设备解码不支持"
+            else -> "播放失败"
+        }
     }
 
     private fun hideOverlaySoon() {

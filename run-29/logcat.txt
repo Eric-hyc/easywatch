@@ -1,0 +1,551 @@
+--------- beginning of main
+12-30 13:09:16.117 I/dex2oat ( 2517): Explicit concurrent copying GC freed 42467(8144KB) AllocSpace objects, 0(0B) LOS objects, 99% free, 992B/1536KB, paused 335us total 3.187ms
+12-30 13:09:16.198 I/dex2oat ( 2517): dex2oat took 9.903s (6.218s cpu) (threads: 2) arena alloc=0B (0B) java alloc=16KB (17376B) native alloc=13MB (14398584B) free=802KB (822152B)
+12-30 13:09:16.202 V/installd( 1777): DexInv: --- END '/data/app/com.easywatch.tv-U4JLvEFimQBC4sLlbEQyiQ==/base.apk' (success) ---
+--------- beginning of system
+12-30 13:09:16.204 V/BackupManagerService( 1907): restoreAtInstall pkg=com.easywatch.tv token=1 restoreSet=0
+12-30 13:09:16.204 V/BackupManagerService( 1907): Finishing install immediately
+12-30 13:09:16.209 I/InputReader( 1907): Reconfiguring input devices.  changes=0x00000010
+12-30 13:09:16.211 I/ActivityManager( 1907): Killing 3274:com.android.nfc/1027 (adj 925): change com.android.nfc
+12-30 13:09:16.212 I/RoleManagerService( 1907): Granting default permissions...
+12-30 13:09:16.233 I/Telecom ( 1907): DefaultDialerCache: Refreshing default dialer for user 0: now com.android.dialer: CM.CCCR->CM.UECNT->CM.CCCR->CM.UECNT@ADg
+12-30 13:09:16.236 I/RoleManagerService( 1907): Granting default permissions...
+12-30 13:09:16.250 I/Telecom ( 1907): DefaultDialerCache: Refreshing default dialer for user 0: now com.android.dialer: CM.CCCR->CM.UECNT->CM.CCCR->CM.UECNT@ADg
+12-30 13:09:16.256 W/VoiceInteractionManagerService( 1907): no available voice interaction services found for user 0
+12-30 13:09:16.234 I/InputReader( 1907): Reconfiguring input devices.  changes=0x00000010
+12-30 13:09:16.258 D/CarrierSvcBindHelper( 2291): No carrier app for: 0
+12-30 13:09:16.263 E/BackupHelper( 2062): Could not parse delayed permissions
+12-30 13:09:16.263 E/BackupHelper( 2062): java.io.FileNotFoundException: /data/user_de/0/com.android.permissioncontroller/files/delayed_restore_permissions.xml: open failed: ENOENT (No such file or directory)
+12-30 13:09:16.263 E/BackupHelper( 2062): 	at libcore.io.IoBridge.open(IoBridge.java:496)
+12-30 13:09:16.263 E/BackupHelper( 2062): 	at java.io.FileInputStream.<init>(FileInputStream.java:159)
+12-30 13:09:16.263 E/BackupHelper( 2062): 	at android.app.ContextImpl.openFileInput(ContextImpl.java:600)
+12-30 13:09:16.263 E/BackupHelper( 2062): 	at com.android.packageinstaller.permission.service.BackupHelper.restoreDelayedState(BackupHelper.java:338)
+12-30 13:09:16.263 E/BackupHelper( 2062): 	at com.android.packageinstaller.permission.service.PermissionControllerServiceImpl.onRestoreDelayedRuntimePermissionsBackup(PermissionControllerServiceImpl.java:358)
+12-30 13:09:16.263 E/BackupHelper( 2062): 	at com.android.packageinstaller.permission.service.PermissionControllerServiceImpl.lambda$onRestoreDelayedRuntimePermissionsBackup$3$PermissionControllerServiceImpl(PermissionControllerServiceImpl.java:352)
+12-30 13:09:16.263 E/BackupHelper( 2062): 	at com.android.packageinstaller.permission.service.-$$Lambda$PermissionControllerServiceImpl$wHAhob5PsX8wKMTaFp8IJWkb1LE.run(Unknown Source:8)
+12-30 13:09:16.263 E/BackupHelper( 2062): 	at android.os.AsyncTask$SerialExecutor$1.run(AsyncTask.java:289)
+12-30 13:09:16.263 E/BackupHelper( 2062): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1167)
+12-30 13:09:16.263 E/BackupHelper( 2062): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:641)
+12-30 13:09:16.263 E/BackupHelper( 2062): 	at java.lang.Thread.run(Thread.java:919)
+12-30 13:09:16.263 E/BackupHelper( 2062): Caused by: android.system.ErrnoException: open failed: ENOENT (No such file or directory)
+12-30 13:09:16.263 E/BackupHelper( 2062): 	at libcore.io.Linux.open(Native Method)
+12-30 13:09:16.263 E/BackupHelper( 2062): 	at libcore.io.ForwardingOs.open(ForwardingOs.java:167)
+12-30 13:09:16.263 E/BackupHelper( 2062): 	at libcore.io.BlockGuardOs.open(BlockGuardOs.java:252)
+12-30 13:09:16.263 E/BackupHelper( 2062): 	at libcore.io.ForwardingOs.open(ForwardingOs.java:167)
+12-30 13:09:16.263 E/BackupHelper( 2062): 	at android.app.ActivityThread$AndroidOs.open(ActivityThread.java:7255)
+12-30 13:09:16.263 E/BackupHelper( 2062): 	at libcore.io.IoBridge.open(IoBridge.java:482)
+12-30 13:09:16.263 E/BackupHelper( 2062): 	... 10 more
+12-30 13:09:16.283 I/Zygote  ( 1665): Process 3274 exited due to signal 9 (Killed)
+12-30 13:09:16.285 D/CarrierSvcBindHelper( 2291): No carrier app for: 0
+12-30 13:09:16.285 I/netd    ( 1664): trafficSetNetPermForUids(4, [10116]) <0.01ms>
+12-30 13:09:16.288 I/libprocessgroup( 1907): Successfully killed process cgroup uid 1027 pid 3274 in 77ms
+12-30 13:09:16.289 E/        ( 1777): Couldn't opendir /data/app/vmdl744646468.tmp: No such file or directory
+12-30 13:09:16.289 E/installd( 1777): Failed to delete /data/app/vmdl744646468.tmp: No such file or directory
+12-30 13:09:16.263 W/VoiceInteractionManagerService( 1907): no available voice interaction services found for user 0
+12-30 13:09:16.305 I/RoleManagerService( 1907): Granting default permissions...
+12-30 13:09:16.313 I/InputReader( 1907): Reconfiguring input devices.  changes=0x00000010
+12-30 13:09:16.319 I/InputReader( 1907): Reconfiguring input devices.  changes=0x00000010
+12-30 13:09:16.320 I/droid.gallery3( 3252): Waiting for a blocking GC ProfileSaver
+12-30 13:09:16.322 I/InputReader( 1907): Reconfiguring input devices.  changes=0x00000010
+12-30 13:09:16.323 W/VoiceInteractionManagerService( 1907): no available voice interaction services found for user 0
+12-30 13:09:16.329 I/InputReader( 1907): Reconfiguring input devices.  changes=0x00000010
+12-30 13:09:16.339 I/droid.gallery3( 3252): WaitForGcToComplete blocked ProfileSaver on ClassLinker for 19.521ms
+12-30 13:09:16.343 I/InputReader( 1907): Reconfiguring input devices.  changes=0x00000010
+12-30 13:09:16.345 D/CarrierSvcBindHelper( 2291): No carrier app for: 0
+12-30 13:09:16.352 I/InputReader( 1907): Reconfiguring input devices.  changes=0x00000010
+12-30 13:09:16.365 D/CarrierSvcBindHelper( 2291): No carrier app for: 0
+12-30 13:09:16.365 I/Telecom ( 1907): DefaultDialerCache: Refreshing default dialer for user 0: now com.android.dialer: CM.CCCR->CM.UECNT->CM.CCCR->CM.UECNT@ADg
+12-30 13:09:16.368 I/RoleManagerService( 1907): Granting default permissions...
+12-30 13:09:16.383 I/InputReader( 1907): Reconfiguring input devices.  changes=0x00000010
+12-30 13:09:16.388 I/chatty  ( 1907): uid=1000(system) InputReader identical 1 line
+12-30 13:09:16.405 I/InputReader( 1907): Reconfiguring input devices.  changes=0x00000010
+12-30 13:09:16.413 D/CarrierSvcBindHelper( 2291): No carrier app for: 0
+12-30 13:09:16.416 W/Role    ( 2062): com.android.sdksetup not qualified for android.app.role.HOME due to missing RequiredComponent{mIntentFilterData=IntentFilterData{mAction='android.intent.action.MAIN', mCategories='[android.intent.category.HOME]', mDataScheme='null', mDataType='null'}, mPermission='null', mMetaData=[]}
+12-30 13:09:16.416 I/RoleControllerServiceImpl( 2062): Removing package that no longer qualifies for the role, package: com.android.sdksetup, role: android.app.role.HOME
+12-30 13:09:16.417 I/InputReader( 1907): Reconfiguring input devices.  changes=0x00000010
+12-30 13:09:16.280 W/Binder:1907_6( 1907): type=1400 audit(0.0:15): avc: denied { getopt } for scontext=u:r:system_server:s0 tcontext=u:r:shell:s0 tclass=unix_stream_socket permissive=0
+12-30 13:09:16.280 I/chatty  ( 1907): uid=1000 system_server identical 1 line
+12-30 13:09:16.280 W/Binder:1907_6( 1907): type=1400 audit(0.0:17): avc: denied { getopt } for scontext=u:r:system_server:s0 tcontext=u:r:shell:s0 tclass=unix_stream_socket permissive=0
+12-30 13:09:16.427 I/InputReader( 1907): Reconfiguring input devices.  changes=0x00000010
+12-30 13:09:16.435 W/BroadcastQueue( 1907): Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.easywatch.tv flg=0x4000010 (has extras) } to com.android.packageinstaller/.PackageInstalledReceiver
+12-30 13:09:16.435 I/ActivityManager( 1907): Force stopping com.easywatch.tv appid=10116 user=0: from pid 3395
+12-30 13:09:16.435 I/RoleControllerServiceImpl( 2062): Adding package as default/fallback role holder, package: com.android.launcher3, role: android.app.role.HOME
+12-30 13:09:16.440 I/Telecom ( 1907): DefaultDialerCache: Refreshing default dialer for user 0: now com.android.dialer: CM.CCCR->CM.UECNT->CM.CCCR->CM.UECNT@ADg
+12-30 13:09:16.440 I/InputReader( 1907): Reconfiguring input devices.  changes=0x00000010
+12-30 13:09:16.445 I/RoleManagerService( 1907): Granting default permissions...
+12-30 13:09:16.447 W/BroadcastQueue( 1907): Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.easywatch.tv flg=0x4000010 (has extras) } to com.android.gallery3d/.app.PackagesMonitor
+12-30 13:09:16.449 W/BroadcastQueue( 1907): Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.easywatch.tv flg=0x4000010 (has extras) } to com.android.musicfx/.Compatibility$Receiver
+12-30 13:09:16.450 I/Telecom ( 1907): DefaultDialerCache: Refreshing default dialer for user 0: now com.android.dialer: CM.CCCR->CM.UECNT->CM.CCCR->CM.UECNT@ADg
+12-30 13:09:16.454 I/RoleManagerService( 1907): Granting default permissions...
+12-30 13:09:16.441 I/InputReader( 1907): Reconfiguring input devices.  changes=0x00000010
+12-30 13:09:16.463 D/CarrierSvcBindHelper( 2291): No carrier app for: 0
+12-30 13:09:16.474 I/Telecom ( 1907): DefaultDialerCache: Refreshing default dialer for user 0: now com.android.dialer: CM.CCCR->CM.UECNT->CM.CCCR->CM.UECNT@ADg
+12-30 13:09:16.481 I/system_server( 1907): Background concurrent copying GC freed 60999(3053KB) AllocSpace objects, 28(2604KB) LOS objects, 32% free, 12MB/18MB, paused 376us total 195.277ms
+12-30 13:09:16.481 I/RoleManagerService( 1907): Granting default permissions...
+12-30 13:09:16.482 W/VoiceInteractionManagerService( 1907): no available voice interaction services found for user 0
+12-30 13:09:16.280 W/adbd    ( 1751): type=1400 audit(0.0:18): avc: denied { shutdown } for scontext=u:r:adbd:s0 tcontext=u:r:shell:s0 tclass=unix_stream_socket permissive=0
+12-30 13:09:16.485 I/Telecom ( 1907): DefaultDialerCache: Refreshing default dialer for user 0: now com.android.dialer: CM.CCCR->CM.UECNT->CM.CCCR->CM.UECNT@ADg
+12-30 13:09:16.487 I/RoleManagerService( 1907): Granting default permissions...
+12-30 13:09:16.490 I/Telecom ( 1907): DefaultDialerCache: Refreshing default dialer for user 0: now com.android.dialer: CM.CCCR->CM.UECNT->CM.CCCR->CM.UECNT@ADg
+12-30 13:09:16.492 I/RoleManagerService( 1907): Granting default permissions...
+12-30 13:09:16.502 D/CarrierSvcBindHelper( 2291): No carrier app for: 0
+12-30 13:09:16.504 I/ActivityTaskManager( 1907): START u0 {flg=0x10000000 cmp=com.easywatch.tv/.MainActivity (has extras)} from uid 2000
+12-30 13:09:16.513 I/Telecom ( 1907): DefaultDialerCache: Refreshing default dialer for user 0: now com.android.dialer: CM.CCCR->CM.UECNT->CM.CCCR->CM.UECNT@ADg
+12-30 13:09:16.514 I/RoleManagerService( 1907): Granting default permissions...
+12-30 13:09:16.521 E/system_server( 1907): Invalid ID 0x00000000.
+12-30 13:09:16.516 I/Telecom ( 1907): DefaultDialerCache: Refreshing default dialer for user 0: now com.android.dialer: CM.CCCR->CM.UECNT->CM.CCCR->CM.UECNT@ADg
+12-30 13:09:16.534 D/PermissionCache( 1729): checking android.permission.READ_FRAME_BUFFER for uid=1000 => granted (327 us)
+12-30 13:09:16.535 D/gralloc_ranchu( 1701): gralloc_alloc: Creating ashmem region of size 823296
+12-30 13:09:16.609 I/RoleManagerService( 1907): Granting default permissions...
+12-30 13:09:16.609 W/Looper  ( 1907): Slow delivery took 207ms main h=android.app.ActivityThread$H c=android.app.-$$Lambda$LoadedApk$ReceiverDispatcher$Args$_BumDX2UKsnxLVrE6UJsJZkotuA@9b8c518 m=0
+12-30 13:09:16.670 W/system_server( 1907): Long monitor contention with owner main (1907) at void com.android.server.pm.PackageManagerService.forEachInstalledPackage(java.util.function.Consumer, int)(PackageManagerService.java:25146) waiters=0 in java.lang.String com.android.server.pm.PackageManagerService.getInstantAppPackageName(int) for 137ms
+12-30 13:09:16.671 W/Looper  ( 1907): Slow dispatch took 137ms android.fg h=android.os.Handler c=<recycled PooledLambda@41d21d7> m=0
+12-30 13:09:16.674 W/system_server( 1907): Long monitor contention with owner main (1907) at void com.android.server.pm.PackageManagerService.forEachInstalledPackage(java.util.function.Consumer, int)(PackageManagerService.java:25146) waiters=1 in int com.android.server.pm.PackageManagerService.checkUidPermission(java.lang.String, int) for 138ms
+12-30 13:09:16.766 W/InputReader( 1907): Device has associated, but no associated display id.
+12-30 13:09:16.767 I/ActivityTaskManager( 1907): Config changes=20000480 {1.0 310mcc260mnc [en_US] ldltr sw320dp w640dp h296dp 160dpi nrml long land finger qwerty/v/v -nav/h winConfig={ mBounds=Rect(0, 0 - 640, 320) mAppBounds=Rect(0, 0 - 640, 320) mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_90} s.35}
+12-30 13:09:16.786 I/ActivityTaskManager( 1907): Override config changes=20000480 {1.0 310mcc260mnc [en_US] ldltr sw320dp w640dp h296dp 160dpi nrml long land finger qwerty/v/v -nav/h winConfig={ mBounds=Rect(0, 0 - 640, 320) mAppBounds=Rect(0, 0 - 640, 320) mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_90} s.35} for displayId=0
+12-30 13:09:16.791 I/chatty  ( 1907): uid=1000(system) Binder:1907_E identical 18 lines
+12-30 13:09:16.791 W/InputReader( 1907): Device has associated, but no associated display id.
+12-30 13:09:16.794 D/CarrierSvcBindHelper( 2291): No carrier app for: 0
+12-30 13:09:16.805 W/ActivityManager( 1907): Slow operation: 281ms so far, now at startProcess: done creating new process record
+12-30 13:09:16.805 W/ActivityManager( 1907): Slow operation: 281ms so far, now at startProcess: stepping in to startProcess
+12-30 13:09:16.805 W/ActivityManager( 1907): Slow operation: 281ms so far, now at startProcess: done starting proc!
+12-30 13:09:16.805 W/system_server( 1907): Long monitor contention with owner android.display (1927) at void com.android.server.am.ActivityManagerService$LocalService.startProcess(java.lang.String, android.content.pm.ApplicationInfo, boolean, java.lang.String, android.content.ComponentName)(ActivityManagerService.java:18407) waiters=0 in boolean com.android.server.am.ActivityManagerService.isAppBad(android.content.pm.ApplicationInfo) for 192ms
+12-30 13:09:16.805 W/Looper  ( 1907): Slow dispatch took 193ms main h=android.app.ActivityThread$H c=android.app.-$$Lambda$LoadedApk$ReceiverDispatcher$Args$_BumDX2UKsnxLVrE6UJsJZkotuA@4f474cf m=0
+12-30 13:09:16.806 I/Telecom ( 1907): DefaultDialerCache: Refreshing default dialer for user 0: now com.android.dialer: CM.CCCR->CM.UECNT->CM.CCCR->CM.UECNT@ADg
+12-30 13:09:16.807 D/gralloc_ranchu( 1701): gralloc_alloc: Creating ashmem region of size 823296
+12-30 13:09:16.815 D/Zygote  ( 1665): Forked child process 3406
+12-30 13:09:16.815 D/EGL_emulation( 2599): eglMakeCurrent: 0x7aab79f07240: ver 3 0 (tinfo 0x7aabc3a62140)
+12-30 13:09:16.818 D/StatusBar( 2049): disable<e i a s b h r c s > disable2<q i n >
+12-30 13:09:16.819 I/InputManager-JNI( 1907): Viewport [0] to add: local:0
+12-30 13:09:16.820 I/ActivityManager( 1907): Start proc 3406:com.easywatch.tv/u0a116 for activity {com.easywatch.tv/com.easywatch.tv.MainActivity}
+12-30 13:09:16.823 I/InputReader( 1907): Reconfiguring input devices.  changes=0x00000004
+12-30 13:09:16.823 I/InputReader( 1907): Touch device 'virtio_input_multi_touch_10' could not query the properties of its associated display.  The device will be inoperable until the display size becomes available.
+12-30 13:09:16.823 I/InputReader( 1907): Touch device 'virtio_input_multi_touch_7' could not query the properties of its associated display.  The device will be inoperable until the display size becomes available.
+12-30 13:09:16.823 I/InputReader( 1907): Touch device 'virtio_input_multi_touch_4' could not query the properties of its associated display.  The device will be inoperable until the display size becomes available.
+12-30 13:09:16.823 I/InputReader( 1907): Touch device 'virtio_input_multi_touch_8' could not query the properties of its associated display.  The device will be inoperable until the display size becomes available.
+12-30 13:09:16.823 I/InputReader( 1907): Touch device 'virtio_input_multi_touch_9' could not query the properties of its associated display.  The device will be inoperable until the display size becomes available.
+12-30 13:09:16.823 I/InputReader( 1907): Device reconfigured: id=8, name='virtio_input_multi_touch_1', size 320x640, orientation 1, mode 1, display id 0
+12-30 13:09:16.823 I/InputReader( 1907): Touch device 'virtio_input_multi_touch_11' could not query the properties of its associated display.  The device will be inoperable until the display size becomes available.
+12-30 13:09:16.823 I/InputReader( 1907): Touch device 'virtio_input_multi_touch_5' could not query the properties of its associated display.  The device will be inoperable until the display size becomes available.
+12-30 13:09:16.823 I/InputReader( 1907): Touch device 'virtio_input_multi_touch_2' could not query the properties of its associated display.  The device will be inoperable until the display size becomes available.
+12-30 13:09:16.823 I/InputReader( 1907): Touch device 'virtio_input_multi_touch_6' could not query the properties of its associated display.  The device will be inoperable until the display size becomes available.
+12-30 13:09:16.823 I/InputReader( 1907): Touch device 'virtio_input_multi_touch_3' could not query the properties of its associated display.  The device will be inoperable until the display size becomes available.
+12-30 13:09:16.834 D/gralloc_ranchu( 1701): gralloc_alloc: Creating ashmem region of size 823296
+12-30 13:09:16.840 I/ndroid.setting( 3341): Waiting for a blocking GC ProfileSaver
+12-30 13:09:16.820 W/VoiceInteractionManagerService( 1907): no available voice interaction services found for user 0
+12-30 13:09:16.846 I/Telecom ( 1907): DefaultDialerCache: Refreshing default dialer for user 0: now com.android.dialer: CM.CCCR->CM.UECNT->CM.CCCR->CM.UECNT@ADg
+12-30 13:09:16.851 W/om.easywatch.t( 3406): Unexpected CPU variant for X86 using defaults: x86_64
+12-30 13:09:16.854 I/ndroid.setting( 3341): WaitForGcToComplete blocked ProfileSaver on ClassLinker for 14.479ms
+12-30 13:09:16.863 I/Telecom ( 1907): PhoneAccountRegistrar: getSimCallManager: SimCallManager for subId 1 queried, returning: null: CM.CCCR->CM.UECNT->CM.CCCR->CM.UECNT@ADg
+12-30 13:09:16.869 I/Telecom ( 1907): DefaultDialerCache: Refreshing default dialer for user 0: now com.android.dialer: CM.CCCR->CM.UECNT->CM.CCCR->CM.UECNT@ADg
+12-30 13:09:16.882 D/CarrierSvcBindHelper( 2291): No carrier app for: 0
+12-30 13:09:16.884 W/InputReader( 1907): Device has associated, but no associated display id.
+12-30 13:09:16.884 I/chatty  ( 1907): uid=1000(system) Binder:1907_C identical 8 lines
+12-30 13:09:16.884 W/InputReader( 1907): Device has associated, but no associated display id.
+12-30 13:09:16.911 D/CarrierSvcBindHelper( 2291): No carrier app for: 0
+12-30 13:09:16.871 I/Telecom ( 1907): DefaultDialerCache: Refreshing default dialer for user 0: now com.android.dialer: CM.CCCR->CM.UECNT->CM.CCCR->CM.UECNT@ADg
+12-30 13:09:16.936 W/VoiceInteractionManagerService( 1907): no available voice interaction services found for user 0
+12-30 13:09:16.939 I/system_server( 1907): Background young concurrent copying GC freed 39564(4450KB) AllocSpace objects, 73(6932KB) LOS objects, 34% free, 11MB/17MB, paused 426us total 163.330ms
+12-30 13:09:16.941 I/chatty  ( 1907): uid=1000(system) android.bg identical 1 line
+12-30 13:09:16.944 W/VoiceInteractionManagerService( 1907): no available voice interaction services found for user 0
+12-30 13:09:16.949 I/Telecom ( 1907): DefaultDialerCache: Refreshing default dialer for user 0: now com.android.dialer: CM.CCCR->CM.UECNT->CM.CCCR->CM.UECNT@ADg
+12-30 13:09:16.950 V/BackupManagerConstants( 1907): getFullBackupIntervalMilliseconds(...) returns 86400000
+12-30 13:09:16.950 V/BackupManagerConstants( 1907): getFullBackupRequiredNetworkType(...) returns 2
+12-30 13:09:16.950 V/BackupManagerConstants( 1907): getFullBackupRequireCharging(...) returns true
+12-30 13:09:16.954 D/StatusBar( 2049): disable<e i a s b h r c s > disable2<q i n >
+12-30 13:09:16.956 D/AppCompatDelegate( 3406): Checking for metadata for AppLocalesMetadataHolderService : Service not found
+12-30 13:09:16.964 E/SurfaceFlinger( 1729): ro.sf.lcd_density must be defined as a build property
+12-30 13:09:16.965 E/SurfaceFlinger( 1729): ro.sf.lcd_density must be defined as a build property
+12-30 13:09:16.968 D/libEGL  ( 3406): Emulator has host GPU support, qemu.gles is set to 1.
+12-30 13:09:16.976 W/libc    ( 3406): Unable to set property "qemu.gles" to "1": connection failed; errno=13 (Permission denied)
+12-30 13:09:16.981 I/Telecom ( 1907): PhoneAccountRegistrar: getSimCallManager: SimCallManager for subId 1 queried, returning: null: CM.CCCR->CM.UECNT->CM.CCCR->CM.UECNT@ADg
+12-30 13:09:16.986 D/CarrierSvcBindHelper( 2291): No carrier app for: 0
+12-30 13:09:16.989 W/om.easywatch.t( 3406): Accessing hidden method Landroid/view/WindowInsets$Type;->ime()I (blacklist, linking, denied)
+12-30 13:09:16.990 W/om.easywatch.t( 3406): Accessing hidden method Landroid/view/WindowInsetsAnimationController;->getTypes()I (blacklist, linking, denied)
+12-30 13:09:16.990 W/om.easywatch.t( 3406): Accessing hidden method Landroid/view/WindowInsetsAnimationController;->getShownStateInsets()Landroid/graphics/Insets; (blacklist, linking, denied)
+12-30 13:09:16.994 W/om.easywatch.t( 3406): Accessing hidden method Landroid/view/View;->getWindowInsetsController()Landroid/view/WindowInsetsController; (blacklist, linking, denied)
+12-30 13:09:16.995 W/om.easywatch.t( 3406): Accessing hidden method Landroid/view/WindowInsetsController;->show(I)V (blacklist, linking, denied)
+12-30 13:09:16.996 W/om.easywatch.t( 3406): Accessing hidden method Landroid/view/WindowInsetsAnimationController;->getCurrentInsets()Landroid/graphics/Insets; (blacklist, linking, denied)
+12-30 13:09:16.996 W/om.easywatch.t( 3406): Accessing hidden method Landroid/view/WindowInsetsController;->hide(I)V (blacklist, linking, denied)
+12-30 13:09:16.996 W/om.easywatch.t( 3406): Accessing hidden method Landroid/view/WindowInsetsAnimationController;->getHiddenStateInsets()Landroid/graphics/Insets; (blacklist, linking, denied)
+12-30 13:09:17.000 W/om.easywatch.t( 3406): Accessing hidden method Landroid/view/WindowInsets$Builder;->setInsets(ILandroid/graphics/Insets;)Landroid/view/WindowInsets$Builder; (blacklist, linking, denied)
+12-30 13:09:17.000 W/om.easywatch.t( 3406): Accessing hidden method Landroid/view/WindowInsets$Builder;->setVisible(IZ)Landroid/view/WindowInsets$Builder; (blacklist, linking, denied)
+12-30 13:09:17.001 W/om.easywatch.t( 3406): Accessing hidden method Landroid/view/Window;->getInsetsController()Landroid/view/WindowInsetsController; (blacklist, linking, denied)
+12-30 13:09:17.001 W/om.easywatch.t( 3406): Accessing hidden method Landroid/view/WindowInsets;->isVisible(I)Z (blacklist, linking, denied)
+12-30 13:09:17.001 W/om.easywatch.t( 3406): Accessing hidden method Landroid/view/WindowInsets;->getInsets(I)Landroid/graphics/Insets; (blacklist, linking, denied)
+12-30 13:09:17.002 W/om.easywatch.t( 3406): Accessing hidden method Landroid/view/WindowInsets$Type;->systemGestures()I (blacklist, linking, denied)
+12-30 13:09:17.002 W/om.easywatch.t( 3406): Accessing hidden method Landroid/view/WindowInsets$Type;->mandatorySystemGestures()I (blacklist, linking, denied)
+12-30 13:09:17.003 W/om.easywatch.t( 3406): Accessing hidden method Landroid/view/WindowInsets$Type;->tappableElement()I (blacklist, linking, denied)
+12-30 13:09:17.006 W/VoiceInteractionManagerService( 1907): no available voice interaction services found for user 0
+12-30 13:09:17.008 E/system_server( 1907): No package ID 7f found for ID 0x7f080247.
+12-30 13:09:17.008 E/system_server( 1907): No package ID 7f found for ID 0x7f121165.
+12-30 13:09:17.008 E/system_server( 1907): No package ID 7f found for ID 0x7f080246.
+12-30 13:09:17.008 E/system_server( 1907): No package ID 7f found for ID 0x7f1204d9.
+12-30 13:09:17.008 E/system_server( 1907): No package ID 7f found for ID 0x7f080245.
+12-30 13:09:17.008 E/system_server( 1907): No package ID 7f found for ID 0x7f120ad2.
+12-30 13:09:17.009 D/libEGL  ( 3406): loaded /vendor/lib64/egl/libEGL_emulation.so
+12-30 13:09:17.009 D/libEGL  ( 3406): loaded /vendor/lib64/egl/libGLESv1_CM_emulation.so
+12-30 13:09:17.010 V/SettingsProvider( 1907): Notifying for 0: content://settings/secure/input_methods_subtype_history
+12-30 13:09:17.010 D/libEGL  ( 3406): loaded /vendor/lib64/egl/libGLESv2_emulation.so
+12-30 13:09:17.010 W/Looper  ( 1907): Drained
+12-30 13:09:17.017 D/CarrierSvcBindHelper( 2291): No carrier app for: 0
+12-30 13:09:17.038 I/InputAttributes( 2385): InputType.TYPE_NULL is specified
+12-30 13:09:17.049 I/ActivityTaskManager( 1907): START u0 {cmp=com.easywatch.tv/.PlayerActivity (has extras)} from uid 10116
+12-30 13:09:16.960 W/RenderThread( 3406): type=1400 audit(0.0:19): avc: denied { write } for name="property_service" dev="tmpfs" ino=273 scontext=u:r:untrusted_app:s0:c116,c256,c512,c768 tcontext=u:object_r:property_socket:s0 tclass=sock_file permissive=0 app=com.easywatch.tv
+12-30 13:09:17.083 D/CarrierSvcBindHelper( 2291): No carrier app for: 0
+12-30 13:09:17.090 D/HostConnection( 3406): HostConnection::get() New Host Connection established 0x7aabc5671140, tid 3427
+12-30 13:09:17.099 D/EGL_emulation( 2049): eglMakeCurrent: 0x7aab79415860: ver 3 0 (tinfo 0x7aab7966bcc0)
+12-30 13:09:17.099 D/HostConnection( 3406): HostComposition ext ANDROID_EMU_CHECKSUM_HELPER_v1 ANDROID_EMU_native_sync_v2 ANDROID_EMU_dma_v1 ANDROID_EMU_direct_mem ANDROID_EMU_host_composition_v1 ANDROID_EMU_host_composition_v2 ANDROID_EMU_vulkan ANDROID_EMU_deferred_vulkan_commands ANDROID_EMU_vulkan_create_resources_with_requirements ANDROID_EMU_vulkan_free_memory_sync ANDROID_EMU_vulkan_shader_float16_int8 ANDROID_EMU_vulkan_async_queue_submit ANDROID_EMU_sync_buffer_data ANDROID_EMU_vulkan_async_qsri ANDROID_EMU_hwc_color_transform ANDROID_EMU_hwc_display_power_mode GL_OES_EGL_image_external_essl3 GL_OES_vertex_array_object GL_KHR_texture_compression_astc_ldr ANDROID_EMU_host_side_tracing ANDROID_EMU_gles_max_version_3_0 
+12-30 13:09:17.100 D/gralloc_ranchu( 1701): gralloc_alloc: Creating ashmem region of size 65536
+12-30 13:09:17.103 D/EGL_emulation( 3406): eglCreateContext: 0x7aabc5671320: maj 3 min 0 rcv 3
+12-30 13:09:17.104 D/EGL_emulation( 3406): eglMakeCurrent: 0x7aabc5671320: ver 3 0 (tinfo 0x7aabc5618480)
+12-30 13:09:17.105 D/NetworkSecurityConfig( 3406): No Network Security Config specified, using platform default
+12-30 13:09:17.115 D/EGL_emulation( 2049): eglMakeCurrent: 0x7aab79415860: ver 3 0 (tinfo 0x7aab7966bcc0)
+12-30 13:09:17.119 D/HostConnection( 1729): HostConnection::get() New Host Connection established 0x799c543b1f80, tid 1758
+12-30 13:09:17.119 D/HostConnection( 1729): HostComposition ext ANDROID_EMU_CHECKSUM_HELPER_v1 ANDROID_EMU_native_sync_v2 ANDROID_EMU_dma_v1 ANDROID_EMU_direct_mem ANDROID_EMU_host_composition_v1 ANDROID_EMU_host_composition_v2 ANDROID_EMU_vulkan ANDROID_EMU_deferred_vulkan_commands ANDROID_EMU_vulkan_create_resources_with_requirements ANDROID_EMU_vulkan_free_memory_sync ANDROID_EMU_vulkan_shader_float16_int8 ANDROID_EMU_vulkan_async_queue_submit ANDROID_EMU_sync_buffer_data ANDROID_EMU_vulkan_async_qsri ANDROID_EMU_hwc_color_transform ANDROID_EMU_hwc_display_power_mode GL_OES_EGL_image_external_essl3 GL_OES_vertex_array_object GL_KHR_texture_compression_astc_ldr ANDROID_EMU_host_side_tracing ANDROID_EMU_gles_max_version_3_0 
+12-30 13:09:17.121 D/gralloc_ranchu( 1701): gralloc_alloc: Creating ashmem region of size 823296
+12-30 13:09:17.122 I/hwservicemanager( 1567): getTransport: Cannot find entry android.hardware.graphics.mapper@3.0::IMapper/default in either framework or device manifest.
+12-30 13:09:17.123 D/gralloc_ranchu( 1701): gralloc_alloc: Creating ashmem region of size 65536
+12-30 13:09:17.123 W/Gralloc3( 3406): mapper 3.x is not supported
+12-30 13:09:17.124 D/HostConnection( 3406): createUnique: call
+12-30 13:09:17.125 D/HostConnection( 3406): HostConnection::get() New Host Connection established 0x7aabc5671460, tid 3427
+12-30 13:09:17.127 D/HostConnection( 3406): HostComposition ext ANDROID_EMU_CHECKSUM_HELPER_v1 ANDROID_EMU_native_sync_v2 ANDROID_EMU_dma_v1 ANDROID_EMU_direct_mem ANDROID_EMU_host_composition_v1 ANDROID_EMU_host_composition_v2 ANDROID_EMU_vulkan ANDROID_EMU_deferred_vulkan_commands ANDROID_EMU_vulkan_create_resources_with_requirements ANDROID_EMU_vulkan_free_memory_sync ANDROID_EMU_vulkan_shader_float16_int8 ANDROID_EMU_vulkan_async_queue_submit ANDROID_EMU_sync_buffer_data ANDROID_EMU_vulkan_async_qsri ANDROID_EMU_hwc_color_transform ANDROID_EMU_hwc_display_power_mode GL_OES_EGL_image_external_essl3 GL_OES_vertex_array_object GL_KHR_texture_compression_astc_ldr ANDROID_EMU_host_side_tracing ANDROID_EMU_gles_max_version_3_0 
+12-30 13:09:17.129 D/eglCodecCommon( 3406): allocate: Ask for block of size 0x1000
+12-30 13:09:17.129 D/eglCodecCommon( 3406): allocate: ioctl allocate returned offset 0x3ffff6000 size 0x2000
+12-30 13:09:17.130 D/gralloc_ranchu( 1701): gralloc_alloc: Creating ashmem region of size 823296
+12-30 13:09:17.131 D/gralloc_ranchu( 1701): gralloc_alloc: Creating ashmem region of size 823296
+12-30 13:09:17.131 D/EGL_emulation( 3406): eglMakeCurrent: 0x7aabc5671320: ver 3 0 (tinfo 0x7aabc5618480)
+12-30 13:09:17.286 D/CarrierSvcBindHelper( 2291): No carrier app for: 0
+12-30 13:09:17.385 D/gralloc_ranchu( 1701): gralloc_alloc: Creating ashmem region of size 65536
+12-30 13:09:17.421 D/CarrierSvcBindHelper( 2291): No carrier app for: 0
+12-30 13:09:17.427 I/Telecom ( 1907): PhoneAccountRegistrar: getSimCallManager: SimCallManager for subId 1 queried, returning: null: CM.CCCR->CM.UECNT->CM.CCCR->CM.UECNT@ADg
+12-30 13:09:17.439 D/CarrierSvcBindHelper( 2291): No carrier app for: 0
+12-30 13:09:17.441 I/RoleControllerServiceImpl( 2062): Adding package as fallback role holder, package: com.android.launcher3, role: android.app.role.HOME
+12-30 13:09:17.446 W/VoiceInteractionManagerService( 1907): no available voice interaction services found for user 0
+12-30 13:09:17.452 D/CarrierConfigLoader( 2291): mHandler: 9 phoneId: 0
+12-30 13:09:17.455 I/Telecom ( 1907): PhoneAccountRegistrar: getSimCallManager: SimCallManager for subId 1 queried, returning: null: CM.CCCR->CM.UECNT->CM.CCCR->CM.UECNT@ADg
+12-30 13:09:17.526 W/InputReader( 1907): Device has associated, but no associated display id.
+12-30 13:09:17.531 W/VoiceInteractionManagerService( 1907): no available voice interaction services found for user 0
+12-30 13:09:17.538 I/WindowManager( 1907): Screen frozen for +1s14ms due to Window{51795c1 u0 com.easywatch.tv/com.easywatch.tv.MainActivity}
+12-30 13:09:17.526 I/chatty  ( 1907): uid=1000(system) Binder:1907_E identical 8 lines
+12-30 13:09:17.526 W/InputReader( 1907): Device has associated, but no associated display id.
+12-30 13:09:17.539 D/HostConnection( 1729): HostConnection::get() New Host Connection established 0x799c51c354a0, tid 1757
+12-30 13:09:17.539 D/HostConnection( 1729): HostComposition ext ANDROID_EMU_CHECKSUM_HELPER_v1 ANDROID_EMU_native_sync_v2 ANDROID_EMU_dma_v1 ANDROID_EMU_direct_mem ANDROID_EMU_host_composition_v1 ANDROID_EMU_host_composition_v2 ANDROID_EMU_vulkan ANDROID_EMU_deferred_vulkan_commands ANDROID_EMU_vulkan_create_resources_with_requirements ANDROID_EMU_vulkan_free_memory_sync ANDROID_EMU_vulkan_shader_float16_int8 ANDROID_EMU_vulkan_async_queue_submit ANDROID_EMU_sync_buffer_data ANDROID_EMU_vulkan_async_qsri ANDROID_EMU_hwc_color_transform ANDROID_EMU_hwc_display_power_mode GL_OES_EGL_image_external_essl3 GL_OES_vertex_array_object GL_KHR_texture_compression_astc_ldr ANDROID_EMU_host_side_tracing ANDROID_EMU_gles_max_version_3_0 
+12-30 13:09:17.541 W/ActivityThread( 3406): handleWindowVisibility: no activity for token android.os.BinderProxy@f49e0e0
+12-30 13:09:17.569 I/ExoPlayerImpl( 3406): Init e0e7b90 [AndroidXMedia3/1.3.1] [generic_x86_64, Android SDK built for x86_64, unknown, 29]
+12-30 13:09:17.576 W/EmuHWC2 ( 1702): validate: layer 7 CompositionType 1, fallback
+12-30 13:09:17.600 W/VoiceInteractionManagerService( 1907): no available voice interaction services found for user 0
+12-30 13:09:17.739 W/EmuHWC2 ( 1702): No layers, exit, buffer 0x71e6b08293c0
+12-30 13:09:17.740 W/EmuHWC2 ( 1702): validate: layer 7 CompositionType 1, fallback
+12-30 13:09:17.741 W/EmuHWC2 ( 1702): No layers, exit, buffer 0x71e6b0829420
+12-30 13:09:17.688 I/chatty  ( 1907): uid=1000(system) android.bg identical 1 line
+12-30 13:09:17.713 W/VoiceInteractionManagerService( 1907): no available voice interaction services found for user 0
+12-30 13:09:17.756 W/VoiceInteractionManagerService( 1907): no available voice recognition services found for user 0
+12-30 13:09:17.758 D/EGL_emulation( 3406): eglMakeCurrent: 0x7aabc5671320: ver 3 0 (tinfo 0x7aabc5618480)
+12-30 13:09:17.759 W/EmuHWC2 ( 1702): validate: layer 7 CompositionType 1, fallback
+12-30 13:09:17.762 W/EmuHWC2 ( 1702): No layers, exit, buffer 0x71e6b0829480
+12-30 13:09:17.772 D/gralloc_ranchu( 1701): gralloc_alloc: Creating ashmem region of size 823296
+12-30 13:09:17.776 W/EmuHWC2 ( 1702): validate: layer 7 CompositionType 1, fallback
+12-30 13:09:17.777 W/EmuHWC2 ( 1702): No layers, exit, buffer 0x71e6b08293c0
+12-30 13:09:17.780 W/ServiceManager( 1729): Permission failure: android.permission.ACCESS_SURFACE_FLINGER from uid=10116 pid=3406
+12-30 13:09:17.780 D/PermissionCache( 1729): checking android.permission.ACCESS_SURFACE_FLINGER for uid=10116 => denied (140 us)
+12-30 13:09:17.781 D/EGL_emulation( 3406): eglMakeCurrent: 0x7aabc5671320: ver 3 0 (tinfo 0x7aabc5618480)
+12-30 13:09:17.791 D/gralloc_ranchu( 1701): gralloc_alloc: Creating ashmem region of size 823296
+12-30 13:09:17.792 W/EmuHWC2 ( 1702): validate: layer 7 CompositionType 1, fallback
+12-30 13:09:17.794 W/EmuHWC2 ( 1702): No layers, exit, buffer 0x71e6b0829420
+12-30 13:09:17.810 W/EmuHWC2 ( 1702): validate: layer 12 CompositionType 1, fallback
+12-30 13:09:17.813 W/EmuHWC2 ( 1702): No layers, exit, buffer 0x71e6b0829480
+12-30 13:09:17.821 W/InputMethodManager( 3406): Ignoring onBind: cur seq=4, given seq=3
+12-30 13:09:17.823 I/RoleUserState( 1907): Wrote roles.xml successfully
+12-30 13:09:17.826 W/EmuHWC2 ( 1702): validate: layer 12 CompositionType 1, fallback
+12-30 13:09:17.829 W/EmuHWC2 ( 1702): No layers, exit, buffer 0x71e6b08293c0
+12-30 13:09:17.829 I/ActivityTaskManager( 1907): Displayed com.easywatch.tv/.PlayerActivity: +1s18ms
+12-30 13:09:17.833 D/gralloc_ranchu( 1701): gralloc_alloc: Creating ashmem region of size 823296
+12-30 13:09:17.842 W/EmuHWC2 ( 1702): validate: layer 12 CompositionType 1, fallback
+12-30 13:09:17.846 W/EmuHWC2 ( 1702): No layers, exit, buffer 0x71e6b0829420
+12-30 13:09:17.860 W/EmuHWC2 ( 1702): validate: layer 12 CompositionType 1, fallback
+12-30 13:09:17.864 W/EmuHWC2 ( 1702): No layers, exit, buffer 0x71e6b0829480
+12-30 13:09:17.876 W/EmuHWC2 ( 1702): validate: layer 12 CompositionType 1, fallback
+12-30 13:09:17.879 W/EmuHWC2 ( 1702): No layers, exit, buffer 0x71e6b08293c0
+12-30 13:09:19.075 I/LatinIME( 2385): Timeout waiting for dictionary load
+12-30 13:09:19.558 I/system_server( 1907): Explicit concurrent copying GC freed 90665(5613KB) AllocSpace objects, 40(3724KB) LOS objects, 42% free, 6406KB/10MB, paused 411us total 15.330ms
+12-30 13:09:20.096 E/TaskPersister( 1907): File error accessing recents directory (directory doesn't exist?).
+12-30 13:09:21.385 E/ExoPlayerImplInternal( 3406): Playback error
+12-30 13:09:21.385 E/ExoPlayerImplInternal( 3406):   androidx.media3.exoplayer.ExoPlaybackException: Source error
+12-30 13:09:21.385 E/ExoPlayerImplInternal( 3406):       at androidx.media3.exoplayer.ExoPlayerImplInternal.handleIoException(ExoPlayerImplInternal.java:717)
+12-30 13:09:21.385 E/ExoPlayerImplInternal( 3406):       at androidx.media3.exoplayer.ExoPlayerImplInternal.handleMessage(ExoPlayerImplInternal.java:689)
+12-30 13:09:21.385 E/ExoPlayerImplInternal( 3406):       at android.os.Handler.dispatchMessage(Handler.java:103)
+12-30 13:09:21.385 E/ExoPlayerImplInternal( 3406):       at android.os.Looper.loop(Looper.java:214)
+12-30 13:09:21.385 E/ExoPlayerImplInternal( 3406):       at android.os.HandlerThread.run(HandlerThread.java:67)
+12-30 13:09:21.385 E/ExoPlayerImplInternal( 3406):   Caused by: androidx.media3.datasource.HttpDataSource$HttpDataSourceException: java.net.ConnectException: Failed to connect to /2409:8087:8:21::18:6610
+12-30 13:09:21.385 E/ExoPlayerImplInternal( 3406):       at androidx.media3.datasource.DefaultHttpDataSource.open(DefaultHttpDataSource.java:405)
+12-30 13:09:21.385 E/ExoPlayerImplInternal( 3406):       at androidx.media3.datasource.StatsDataSource.open(StatsDataSource.java:86)
+12-30 13:09:21.385 E/ExoPlayerImplInternal( 3406):       at androidx.media3.datasource.DataSourceInputStream.checkOpened(DataSourceInputStream.java:101)
+12-30 13:09:21.385 E/ExoPlayerImplInternal( 3406):       at androidx.media3.datasource.DataSourceInputStream.open(DataSourceInputStream.java:64)
+12-30 13:09:21.385 E/ExoPlayerImplInternal( 3406):       at androidx.media3.exoplayer.upstream.ParsingLoadable.load(ParsingLoadable.java:182)
+12-30 13:09:21.385 E/ExoPlayerImplInternal( 3406):       at androidx.media3.exoplayer.upstream.Loader$LoadTask.run(Loader.java:421)
+12-30 13:09:21.385 E/ExoPlayerImplInternal( 3406):       at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1167)
+12-30 13:09:21.385 E/ExoPlayerImplInternal( 3406):       at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:641)
+12-30 13:09:21.385 E/ExoPlayerImplInternal( 3406):       at java.lang.Thread.run(Thread.java:919)
+12-30 13:09:21.385 E/ExoPlayerImplInternal( 3406):   Caused by: java.net.ConnectException: Failed to connect to /2409:8087:8:21::18:6610
+12-30 13:09:21.385 E/ExoPlayerImplInternal( 3406):       at com.android.okhttp.internal.io.RealConnection.connectSocket(RealConnection.java:147)
+12-30 13:09:21.385 E/ExoPlayerImplInternal( 3406):       at com.android.okhttp.internal.io.RealConnection.connect(RealConnection.java:116)
+12-30 13:09:21.385 E/ExoPlayerImplInternal( 3406):       at com.android.okhttp.internal.http.StreamAllocation.findConnection(StreamAllocation.java:186)
+12-30 13:09:21.385 E/ExoPlayerImplInternal( 3406):       at com.android.okhttp.internal.http.StreamAllocation.findHealthyConnection(StreamAllocation.java:128)
+12-30 13:09:21.385 E/ExoPlayerImplInternal( 3406):       at com.android.okhttp.internal.http.StreamAllocation.newStream(StreamAllocation.java:97)
+12-30 13:09:21.385 E/ExoPlayerImplInternal( 3406):       at com.android.okhttp.internal.http.HttpEngine.connect(HttpEngine.java:289)
+12-30 13:09:21.385 E/ExoPlayerImplInternal( 3406):       at com.android.okhttp.internal.http.HttpEngine.sendRequest(HttpEngine.java:232)
+12-30 13:09:21.385 E/ExoPlayerImplInternal( 3406):       at com.android.okhttp.internal.huc.HttpURLConnectionImpl.execute(HttpURLConnectionImpl.java:465)
+12-30 13:09:21.385 E/ExoPlayerImplInternal( 3406):       at com.android.okhttp.internal.huc.HttpURLConnectionImpl.connect(HttpURLConnectionImpl.java:131)
+12-30 13:09:21.385 E/ExoPlayerImplInternal( 3406):       at androidx.media3.datasource.DefaultHttpDataSource.makeConnection(DefaultHttpDataSource.java:678)
+12-30 13:09:21.385 E/ExoPlayerImplInternal( 3406):       at androidx.media3.datasource.DefaultHttpDataSource.makeConnection(DefaultHttpDataSource.java:575)
+12-30 13:09:21.385 E/ExoPlayerImplInternal( 3406):       at androidx.media3.datasource.DefaultHttpDataSource.open(DefaultHttpDataSource.java:399)
+12-30 13:09:21.385 E/ExoPlayerImplInternal( 3406):       ... 8 more
+12-30 13:09:21.540 E/ResolverController( 1664): No valid NAT64 prefix (100, <unspecified>/0)
+12-30 13:09:22.419 E/ResolverController( 1664): No valid NAT64 prefix (100, <unspecified>/0)
+12-30 13:09:22.875 D/ProfileInstaller( 3406): Installing profile for com.easywatch.tv
+12-30 13:09:25.229 I/netd    ( 1664): trafficSwapActiveStatsMap() <31.49ms>
+12-30 13:09:25.229 I/netd    ( 1664): tetherGetStats() <0.48ms>
+12-30 13:09:25.232 I/netd    ( 1664): bandwidthSetGlobalAlert(2097152) <0.09ms>
+12-30 13:09:25.234 E/memtrack( 1907): Couldn't load memtrack module
+12-30 13:09:25.234 W/android.os.Debug( 1907): failed to get memory consumption info: -1
+12-30 13:09:26.266 E/memtrack( 1907): Couldn't load memtrack module
+12-30 13:09:26.266 W/android.os.Debug( 1907): failed to get memory consumption info: -1
+12-30 13:09:26.267 E/memtrack( 1907): Couldn't load memtrack module
+12-30 13:09:26.267 W/android.os.Debug( 1907): failed to get memory consumption info: -1
+12-30 13:09:26.268 E/memtrack( 1907): Couldn't load memtrack module
+12-30 13:09:26.268 W/android.os.Debug( 1907): failed to get memory consumption info: -1
+12-30 13:09:26.340 E/ExoPlayerImplInternal( 3406): Playback error
+12-30 13:09:26.340 E/ExoPlayerImplInternal( 3406):   androidx.media3.exoplayer.ExoPlaybackException: Source error
+12-30 13:09:26.340 E/ExoPlayerImplInternal( 3406):       at androidx.media3.exoplayer.ExoPlayerImplInternal.handleIoException(ExoPlayerImplInternal.java:717)
+12-30 13:09:26.340 E/ExoPlayerImplInternal( 3406):       at androidx.media3.exoplayer.ExoPlayerImplInternal.handleMessage(ExoPlayerImplInternal.java:689)
+12-30 13:09:26.340 E/ExoPlayerImplInternal( 3406):       at android.os.Handler.dispatchMessage(Handler.java:103)
+12-30 13:09:26.340 E/ExoPlayerImplInternal( 3406):       at android.os.Looper.loop(Looper.java:214)
+12-30 13:09:26.340 E/ExoPlayerImplInternal( 3406):       at android.os.HandlerThread.run(HandlerThread.java:67)
+12-30 13:09:26.340 E/ExoPlayerImplInternal( 3406):   Caused by: androidx.media3.datasource.HttpDataSource$InvalidResponseCodeException: Response code: 403
+12-30 13:09:26.340 E/ExoPlayerImplInternal( 3406):       at androidx.media3.datasource.DefaultHttpDataSource.open(DefaultHttpDataSource.java:436)
+12-30 13:09:26.340 E/ExoPlayerImplInternal( 3406):       at androidx.media3.datasource.StatsDataSource.open(StatsDataSource.java:86)
+12-30 13:09:26.340 E/ExoPlayerImplInternal( 3406):       at androidx.media3.datasource.DataSourceInputStream.checkOpened(DataSourceInputStream.java:101)
+12-30 13:09:26.340 E/ExoPlayerImplInternal( 3406):       at androidx.media3.datasource.DataSourceInputStream.open(DataSourceInputStream.java:64)
+12-30 13:09:26.340 E/ExoPlayerImplInternal( 3406):       at androidx.media3.exoplayer.upstream.ParsingLoadable.load(ParsingLoadable.java:182)
+12-30 13:09:26.340 E/ExoPlayerImplInternal( 3406):       at androidx.media3.exoplayer.upstream.Loader$LoadTask.run(Loader.java:421)
+12-30 13:09:26.340 E/ExoPlayerImplInternal( 3406):       at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1167)
+12-30 13:09:26.340 E/ExoPlayerImplInternal( 3406):       at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:641)
+12-30 13:09:26.340 E/ExoPlayerImplInternal( 3406):       at java.lang.Thread.run(Thread.java:919)
+12-30 13:09:26.843 E/memtrack( 1907): Couldn't load memtrack module
+12-30 13:09:26.843 W/android.os.Debug( 1907): failed to get memory consumption info: -1
+12-30 13:09:27.342 D/AlarmManagerService( 1907): Kernel timezone updated to 0 minutes west of GMT
+12-30 13:09:28.788 D/gralloc_ranchu( 1701): gralloc_alloc: Creating ashmem region of size 823296
+12-30 13:09:28.791 I/hwservicemanager( 1567): getTransport: Cannot find entry android.hardware.graphics.mapper@3.0::IMapper/default in either framework or device manifest.
+12-30 13:09:28.791 W/Gralloc3( 3461): mapper 3.x is not supported
+12-30 13:09:28.796 D/HostConnection( 3461): createUnique: call
+12-30 13:09:28.796 D/HostConnection( 3461): HostConnection::get() New Host Connection established 0x71b77d6a25a0, tid 3461
+12-30 13:09:28.797 D/HostConnection( 3461): HostComposition ext ANDROID_EMU_CHECKSUM_HELPER_v1 ANDROID_EMU_native_sync_v2 ANDROID_EMU_dma_v1 ANDROID_EMU_direct_mem ANDROID_EMU_host_composition_v1 ANDROID_EMU_host_composition_v2 ANDROID_EMU_vulkan ANDROID_EMU_deferred_vulkan_commands ANDROID_EMU_vulkan_create_resources_with_requirements ANDROID_EMU_vulkan_free_memory_sync ANDROID_EMU_vulkan_shader_float16_int8 ANDROID_EMU_vulkan_async_queue_submit ANDROID_EMU_sync_buffer_data ANDROID_EMU_vulkan_async_qsri ANDROID_EMU_hwc_color_transform ANDROID_EMU_hwc_display_power_mode GL_OES_EGL_image_external_essl3 GL_OES_vertex_array_object GL_KHR_texture_compression_astc_ldr ANDROID_EMU_host_side_tracing ANDROID_EMU_gles_max_version_3_0 
+12-30 13:09:28.798 D/eglCodecCommon( 3461): allocate: Ask for block of size 0x1000
+12-30 13:09:28.798 D/eglCodecCommon( 3461): allocate: ioctl allocate returned offset 0x3fff28000 size 0x2000
+12-30 13:09:28.800 D/eglCodecCommon( 3461): allocate: Ask for block of size 0xc9000
+12-30 13:09:28.800 D/eglCodecCommon( 3461): allocate: ioctl allocate returned offset 0x3ffe60000 size 0xca000
+12-30 13:09:29.149 D/WificondControl( 1907): Scan result ready event
+12-30 13:09:29.158 D/WifiClientModeImpl( 1907): CMD_START_CONNECT sup state UninitializedState my state DisconnectedState nid=0 roam=false
+12-30 13:09:29.160 I/WifiClientModeImpl( 1907): Connecting with 02:15:b2:00:00:00 as the mac address
+12-30 13:09:29.160 W/wificond( 1789): Scan is not started. Ignore abort request
+12-30 13:09:29.160 D/SupplicantStaIfaceHal( 1907): connectToNetwork "AndroidWifi"NONE
+12-30 13:09:29.160 I/SupplicantStaIfaceHal( 1907): addSupplicantStaNetwork via HIDL
+12-30 13:09:29.249 I/wpa_supplicant( 2148): wlan0: SME: Trying to authenticate with 02:15:b2:00:01:00 (SSID='AndroidWifi' freq=2447 MHz)
+12-30 13:09:29.253 I/hostapd ( 1829): wlan1: STA 02:15:b2:00:00:00 IEEE 802.11: authenticated
+12-30 13:09:29.253 I/hostapd ( 1829): wlan1: STA 02:15:b2:00:00:00 IEEE 802.11: authenticated
+12-30 13:09:29.254 I/wpa_supplicant( 2148): wlan0: Trying to associate with 02:15:b2:00:01:00 (SSID='AndroidWifi' freq=2447 MHz)
+12-30 13:09:29.260 I/hostapd ( 1829): wlan1: STA 02:15:b2:00:00:00 IEEE 802.11: associated (aid 1)
+12-30 13:09:29.260 I/hostapd ( 1829): wlan1: STA 02:15:b2:00:00:00 IEEE 802.11: associated (aid 1)
+12-30 13:09:29.260 I/hostapd ( 1829): wlan1: AP-STA-CONNECTED 02:15:b2:00:00:00
+12-30 13:09:29.265 I/netd    ( 1664): interfaceGetCfg("wlan0") <0.09ms>
+12-30 13:09:29.266 I/wpa_supplicant( 2148): wlan0: Associated with 02:15:b2:00:01:00
+12-30 13:09:29.266 I/wpa_supplicant( 2148): wlan0: CTRL-EVENT-CONNECTED - Connection to 02:15:b2:00:01:00 completed [id=0 id_str=%7B%22configKey%22%3A%22%5C%22AndroidWifi%5C%22NONE%22%2C%22creatorUid%22%3A%221000%22%7D]
+12-30 13:09:29.266 I/wpa_supplicant( 2148): wlan0: CTRL-EVENT-SUBNET-STATUS-UPDATE status=0
+12-30 13:09:29.267 I/netd    ( 1664): interfaceGetCfg("wlan0") <0.08ms>
+12-30 13:09:29.269 D/ConnectivityService( 1907): registerNetworkAgent NetworkAgentInfo{ ni{[type: WIFI[], state: CONNECTING/CONNECTING, reason: (unspecified), extra: (none), failover: false, available: true, roaming: false]}  network{101}  nethandle{437197393933}  lp{{LinkAddresses: [ ] DnsAddresses: [ ] Domains: null MTU: 0 Routes: [ ]}}  nc{[ Transports: WIFI Capabilities: NOT_METERED&INTERNET&NOT_RESTRICTED&NOT_VPN&NOT_ROAMING&FOREGROUND&NOT_CONGESTED&NOT_SUSPENDED LinkUpBandwidth>=1048576Kbps LinkDnBandwidth>=1048576Kbps Specifier: <WifiNetworkAgentSpecifier [WifiConfiguration=, SSID="AndroidWifi", BSSID=02:15:b2:00:01:00, mOriginalRequestorUid=-1, mOriginalRequestorPackageName=]> SSID: "AndroidWifi"]}  Score{20}  everValidated{false}  lastValidated{false}  created{false} lingering{false} explicitlySelected{false} acceptUnvalidated{false} everCaptivePortalDetected{false} lastCaptivePortalDetected{false} captivePortalValidationPending{false} partialConnectivity{false} acceptPartialConnectivity{false} clat{mBaseIface: null, mIface: null, mState: IDLE} }
+12-30 13:09:29.270 E/SupplicantStaIfaceHal( 1907): ISupplicantStaIface.setPowerSave failed: {.code = FAILURE_UNKNOWN, .debugMessage = }
+12-30 13:09:29.271 D/ConnectivityService( 1907): NetworkAgentInfo [WIFI () - 101] EVENT_NETWORK_INFO_CHANGED, going from null to CONNECTING
+12-30 13:09:29.274 W/ServiceManager( 1664): Permission failure: android.permission.NETWORK_STACK from uid=1073 pid=2230
+12-30 13:09:29.275 I/netd    ( 1664): interfaceSetIPv6PrivacyExtensions("wlan0", "true") <0.41ms>
+12-30 13:09:29.275 W/ServiceManager( 1664): Permission failure: android.permission.NETWORK_STACK from uid=1073 pid=2230
+12-30 13:09:29.276 I/netd    ( 1664): setIPv6AddrGenMode("wlan0", 0) <0.43ms>
+12-30 13:09:29.276 W/ServiceManager( 1664): Permission failure: android.permission.NETWORK_STACK from uid=1073 pid=2230
+12-30 13:09:29.276 I/netd    ( 1664): interfaceSetEnableIPv6("wlan0", "true") <0.23ms>
+12-30 13:09:29.278 W/ServiceManager( 1664): Permission failure: android.permission.NETWORK_STACK from uid=1073 pid=2230
+12-30 13:09:29.278 I/netd    ( 1664): setProcSysNet(4, 2, "wlan0", "retrans_time_ms", "750") <0.27ms>
+12-30 13:09:29.278 W/ServiceManager( 1664): Permission failure: android.permission.NETWORK_STACK from uid=1073 pid=2230
+12-30 13:09:29.279 I/netd    ( 1664): setProcSysNet(4, 2, "wlan0", "ucast_solicit", "5") <0.58ms>
+12-30 13:09:29.279 W/ServiceManager( 1664): Permission failure: android.permission.NETWORK_STACK from uid=1073 pid=2230
+12-30 13:09:29.280 I/netd    ( 1664): setProcSysNet(6, 2, "wlan0", "retrans_time_ms", "750") <0.54ms>
+12-30 13:09:29.280 W/ServiceManager( 1664): Permission failure: android.permission.NETWORK_STACK from uid=1073 pid=2230
+12-30 13:09:29.280 I/netd    ( 1664): setProcSysNet(6, 2, "wlan0", "ucast_solicit", "5") <0.40ms>
+12-30 13:09:29.285 D/ConnectivityService( 1907): NetworkAgentInfo [WIFI () - 101] EVENT_NETWORK_INFO_CHANGED, going from CONNECTING to CONNECTING
+12-30 13:09:29.287 D/ConnectivityService( 1907): Adding iface wlan0 to network 101
+12-30 13:09:29.287 E/Netd    ( 1664): no such netId 101
+12-30 13:09:29.287 I/netd    ( 1664): networkAddInterface(101, "wlan0") -> ServiceSpecificException(64, "Machine is not on the network") <0.02ms>
+12-30 13:09:29.287 E/ConnectivityService( 1907): Exception adding interface: java.lang.IllegalStateException: android.os.ServiceSpecificException: Machine is not on the network (code 64)
+12-30 13:09:29.287 E/Netd    ( 1664): no such netId 101
+12-30 13:09:29.287 I/netd    ( 1664): networkAddRoute(101, "wlan0", "fe80::/64", "") -> ServiceSpecificException(64, "Machine is not on the network") <0.03ms>
+12-30 13:09:29.299 I/netd    ( 1664): trafficSwapActiveStatsMap() <33.09ms>
+12-30 13:09:29.300 I/netd    ( 1664): tetherGetStats() <1.27ms>
+12-30 13:09:29.339 I/netd    ( 1664): trafficSwapActiveStatsMap() <35.65ms>
+12-30 13:09:29.339 I/netd    ( 1664): tetherGetStats() <0.33ms>
+12-30 13:09:29.341 D/DhcpClient( 2230): Receive thread started
+12-30 13:09:29.344 D/DhcpClient( 2230): Broadcasting DHCPDISCOVER
+12-30 13:09:29.345 D/DhcpClient( 2230): Received packet: 02:15:b2:00:00:00 OFFER, ip /10.0.2.16, mask /255.255.255.0, DNS servers: /10.0.2.3 , gateways [/10.0.2.2] lease time 86400, domain null
+12-30 13:09:29.345 D/DhcpClient( 2230): Got pending lease: android.net.networkstack.DhcpResults@2082eca DHCP server /10.0.2.2 Vendor info null lease 86400 seconds Servername 
+12-30 13:09:29.347 D/DhcpClient( 2230): Broadcasting DHCPREQUEST ciaddr=0.0.0.0 request=10.0.2.16 serverid=10.0.2.2
+12-30 13:09:29.347 D/DhcpClient( 2230): Received packet: 02:15:b2:00:00:00 ACK: your new IP /10.0.2.16, netmask /255.255.255.0, gateways [/10.0.2.2] DNS servers: /10.0.2.3 , lease time 86400
+12-30 13:09:29.348 D/DhcpClient( 2230): Confirmed lease: android.net.networkstack.DhcpResults@530cb58 DHCP server /10.0.2.2 Vendor info null lease 86400 seconds Servername 
+12-30 13:09:29.350 E/SupplicantStaIfaceHal( 1907): ISupplicantStaIface.setPowerSave failed: {.code = FAILURE_UNKNOWN, .debugMessage = }
+12-30 13:09:29.352 W/ServiceManager( 1664): Permission failure: android.permission.NETWORK_STACK from uid=1073 pid=2230
+12-30 13:09:29.352 I/netd    ( 1664): interfaceSetCfg() <0.24ms>
+12-30 13:09:29.353 E/Netd    ( 1664): no such netId 101
+12-30 13:09:29.353 I/netd    ( 1664): networkAddRoute(101, "wlan0", "10.0.2.0/24", "") -> ServiceSpecificException(64, "Machine is not on the network") <0.03ms>
+12-30 13:09:29.353 E/ConnectivityService( 1907): Exception in addRoute for non-gateway: java.lang.IllegalStateException: android.os.ServiceSpecificException: Machine is not on the network (code 64)
+12-30 13:09:29.353 E/Netd    ( 1664): no such netId 101
+12-30 13:09:29.353 I/netd    ( 1664): networkAddRoute(101, "wlan0", "0.0.0.0/0", "10.0.2.2") -> ServiceSpecificException(64, "Machine is not on the network") <0.02ms>
+12-30 13:09:29.353 E/ConnectivityService( 1907): Exception in addRoute for gateway: java.lang.IllegalStateException: android.os.ServiceSpecificException: Machine is not on the network (code 64)
+12-30 13:09:29.355 D/DhcpClient( 2230): Scheduling renewal in 43199s
+12-30 13:09:29.355 D/DhcpClient( 2230): Scheduling rebind in 75599s
+12-30 13:09:29.355 D/DhcpClient( 2230): Scheduling expiry in 86399s
+12-30 13:09:29.379 W/View    ( 2049): requestLayout() improperly called by com.android.keyguard.AlphaOptimizedLinearLayout{8c298ee V.E...... ......ID 3,0-21,22 #7f0a03ef app:id/wifi_group} during layout: running second layout pass
+12-30 13:09:29.379 W/View    ( 2049): requestLayout() improperly called by com.android.keyguard.AlphaOptimizedLinearLayout{b87d18f V.E...... ......ID 3,0-21,22 #7f0a03ef app:id/wifi_group} during layout: running second layout pass
+12-30 13:09:29.379 W/View    ( 2049): requestLayout() improperly called by com.android.keyguard.AlphaOptimizedLinearLayout{e47fc1c V.E...... ......ID 3,0-21,22 #7f0a03ef app:id/wifi_group} during layout: running second layout pass
+12-30 13:09:29.399 I/netd    ( 1664): trafficSwapActiveStatsMap() <44.59ms>
+12-30 13:09:29.400 I/netd    ( 1664): tetherGetStats() <0.44ms>
+12-30 13:09:29.403 D/ConnectivityService( 1907): Setting DNS servers for network 101 to [/10.0.2.3]
+12-30 13:09:29.404 D/DnsManager( 1907): setDnsConfigurationForNetwork(101, [10.0.2.3], [], 1800, 25, 8, 64, 0, 0, , [])
+12-30 13:09:29.404 I/netd    ( 1664): DnsResolverService::setResolverConfiguration(101, [10.0.2.3], [], 1800, 25, 8, 64, 0, 0, [], []) -> (-64) (0.03ms)
+12-30 13:09:29.404 I/netd    ( 1664): setResolverConfiguration() -> ServiceSpecificException(64, "Machine is not on the network") <0.15ms>
+12-30 13:09:29.404 E/DnsManager( 1907): Error setting DNS configuration: android.os.ServiceSpecificException: Machine is not on the network (code 64)
+12-30 13:09:29.439 I/netd    ( 1664): trafficSwapActiveStatsMap() <33.34ms>
+12-30 13:09:29.439 I/netd    ( 1664): tetherGetStats() <0.38ms>
+12-30 13:09:29.443 D/ConnectivityService( 1907): NetworkAgentInfo [WIFI () - 101] EVENT_NETWORK_INFO_CHANGED, going from CONNECTING to CONNECTED
+12-30 13:09:29.443 D/TcpSocketMonitor( 1664): resuming tcpinfo polling (interval=30000ms)
+12-30 13:09:29.443 I/netd    ( 1664): networkCreatePhysical(101, 0) <0.04ms>
+12-30 13:09:29.444 I/netd    ( 1664): createNetworkCache(101) <0.01ms>
+12-30 13:09:29.444 W/DnsManager( 1907): updatePrivateDns(101, PrivateDnsConfig{true:/[]})
+12-30 13:09:29.444 D/ConnectivityService( 1907): Setting DNS servers for network 101 to [/10.0.2.3]
+12-30 13:09:29.444 D/DnsManager( 1907): setDnsConfigurationForNetwork(101, [10.0.2.3], [], 1800, 25, 8, 64, 0, 0, , [10.0.2.3])
+12-30 13:09:29.445 I/netd    ( 1664): DnsResolverService::setResolverConfiguration(101, [10.0.2.3], [], 1800, 25, 8, 64, 0, 0, [10.0.2.3], []) -> (0) (0.1ms)
+12-30 13:09:29.445 I/netd    ( 1664): setResolverConfiguration() <0.21ms>
+12-30 13:09:29.445 D/ConnectivityService( 1907): Adding iface wlan0 to network 101
+12-30 13:09:29.447 I/netd    ( 1664): networkAddInterface(101, "wlan0") <0.67ms>
+12-30 13:09:29.448 I/netd    ( 1664): networkAddRoute(101, "wlan0", "fe80::/64", "") <0.08ms>
+12-30 13:09:29.448 I/netd    ( 1664): networkAddRoute(101, "wlan0", "10.0.2.0/24", "") <0.04ms>
+12-30 13:09:29.448 I/netd    ( 1664): networkAddRoute(101, "wlan0", "0.0.0.0/0", "10.0.2.2") <0.04ms>
+12-30 13:09:29.448 D/ConnectivityService( 1907): Setting DNS servers for network 101 to [/10.0.2.3]
+12-30 13:09:29.449 D/DnsManager( 1907): setDnsConfigurationForNetwork(101, [10.0.2.3], [], 1800, 25, 8, 64, 0, 0, , [10.0.2.3])
+12-30 13:09:29.449 I/netd    ( 1664): DnsResolverService::setResolverConfiguration(101, [10.0.2.3], [], 1800, 25, 8, 64, 0, 0, [10.0.2.3], []) -> (0) (0.1ms)
+12-30 13:09:29.449 I/netd    ( 1664): setResolverConfiguration() <0.18ms>
+12-30 13:09:29.451 W/DnsTlsSocket( 1664): SSL_connect error 5, errno=111
+12-30 13:09:29.489 I/netd    ( 1664): trafficSwapActiveStatsMap() <37.67ms>
+12-30 13:09:29.489 I/netd    ( 1664): tetherGetStats() <0.37ms>
+12-30 13:09:29.495 D/WifiNetworkAgent( 1907): NetworkAgent: Received signal strength thresholds: []
+12-30 13:09:29.496 E/WifiVendorHal( 1907): stopRssiMonitoring(l.2042) failed {.code = ERROR_NOT_AVAILABLE, .description = }
+12-30 13:09:29.499 I/netd    ( 1664): bandwidthRemoveInterfaceQuota("radio0") <0.57ms>
+12-30 13:09:29.499 I/netd    ( 1664): bandwidthSetInterfaceQuota("radio0", 9223372036854775807) <0.40ms>
+12-30 13:09:29.500 I/netd    ( 1664): bandwidthSetGlobalAlert(2097152) <0.05ms>
+12-30 13:09:29.513 I/DropBoxManagerService( 1907): add tag=system_app_strictmode isTagEnabled=true flags=0x2
+12-30 13:09:29.517 D/NetworkMonitor/101( 2230): PROBE_DNS www.google.com 15ms OK 142.251.150.119,142.251.155.119,142.251.152.119,142.251.154.119,142.251.157.119,142.251.153.119,142.251.151.119,142.251.156.119
+12-30 13:09:29.518 D/NetworkMonitor/101( 2230): PROBE_DNS connectivitycheck.gstatic.com 14ms OK 142.251.150.120
+12-30 13:09:29.519 E/ResolverController( 1664): No valid NAT64 prefix (101, <unspecified>/0)
+12-30 13:09:29.520 E/ResolverController( 1664): No valid NAT64 prefix (101, <unspecified>/0)
+12-30 13:09:29.536 D/NetworkMonitor/101( 2230): PROBE_HTTP http://connectivitycheck.gstatic.com/generate_204 time=17ms ret=204 request={Connection=[close], User-Agent=[Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/60.0.3112.32 Safari/537.36]} headers={null=[HTTP/1.1 204 No Content], Connection=[close], Content-Length=[0], Cross-Origin-Resource-Policy=[cross-origin], Date=[Wed, 30 Dec 2026 13:09:29 GMT], X-Android-Received-Millis=[1798636169536], X-Android-Response-Source=[NETWORK 204], X-Android-Selected-Protocol=[http/1.1], X-Android-Sent-Millis=[1798636169529]}
+12-30 13:09:29.553 D/NetworkMonitor/101( 2230): PROBE_HTTPS https://www.google.com/generate_204 time=35ms ret=204 request={Connection=[close], User-Agent=[Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/60.0.3112.32 Safari/537.36]} headers={null=[HTTP/1.1 204 No Content], Alt-Svc=[h3=":443"; ma=2592000,h3-29=":443"; ma=2592000], Connection=[close], Content-Length=[0], Cross-Origin-Resource-Policy=[cross-origin], Date=[Wed, 30 Dec 2026 13:09:29 GMT], X-Android-Received-Millis=[1798636169553], X-Android-Response-Source=[NETWORK 204], X-Android-Selected-Protocol=[http/1.1], X-Android-Sent-Millis=[1798636169547]}
+12-30 13:09:29.555 D/NetworkMonitor/101( 2230): isCaptivePortal: isSuccessful()=true isPortal()=false RedirectUrl=null isPartialConnectivity()=false Time=52ms
+12-30 13:09:29.530 I/chatty  ( 1907): uid=1000(system) android.io identical 7 lines
+12-30 13:09:29.531 I/DropBoxManagerService( 1907): add tag=system_app_strictmode isTagEnabled=true flags=0x2
+12-30 13:09:29.556 D/ConnectivityService( 1907): NetworkAgentInfo [WIFI () - 101] validation passed
+12-30 13:09:29.559 I/netd    ( 1664): idletimerAddInterface("wlan0", 15, "1") <2.05ms>
+12-30 13:09:29.564 I/netd    ( 1664): idletimerRemoveInterface("radio0", 10, "0") <0.63ms>
+12-30 13:09:29.564 D/ConnectivityService( 1907): Switching to new default network: NetworkAgentInfo{ ni{[type: WIFI[], state: CONNECTED/CONNECTED, reason: (unspecified), extra: (none), failover: false, available: true, roaming: false]}  network{101}  nethandle{437197393933}  lp{{InterfaceName: wlan0 LinkAddresses: [ fe80::15:b2ff:fe00:0/64,10.0.2.16/24 ] DnsAddresses: [ /10.0.2.3 ] Domains: null MTU: 0 TcpBufferSizes: 524288,1048576,2097152,262144,524288,1048576 Routes: [ fe80::/64 -> :: wlan0,10.0.2.0/24 -> 0.0.0.0 wlan0,0.0.0.0/0 -> 10.0.2.2 wlan0 ]}}  nc{[ Transports: WIFI Capabilities: NOT_METERED&INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VPN&VALIDATED&NOT_ROAMING&FOREGROUND&NOT_CONGESTED&NOT_SUSPENDED LinkUpBandwidth>=1048576Kbps LinkDnBandwidth>=1048576Kbps Specifier: <WifiNetworkAgentSpecifier [WifiConfiguration=, SSID="AndroidWifi", BSSID=02:15:b2:00:01:00, mOriginalRequestorUid=-1, mOriginalRequestorPackageName=]> SignalStrength: -30 SSID: "AndroidWifi"]}  Score{60}  everValidated{true}  lastValidated{true}  created{true} lingering{false} explicitlySelected{false} acceptUnvalidated{false} everCaptivePortalDetected{false} lastCaptivePortalDetected{false} captivePortalValidationPending{false} partialConnectivity{false} acceptPartialConnectivity{false} clat{mBaseIface: null, mIface: null, mState: IDLE} }
+12-30 13:09:29.565 I/netd    ( 1664): networkSetDefault(101) <0.08ms>
+12-30 13:09:29.599 I/netd    ( 1664): trafficSwapActiveStatsMap() <31.96ms>
+12-30 13:09:29.599 I/netd    ( 1664): tetherGetStats() <0.39ms>
+12-30 13:09:29.602 D/NetworkTimeUpdateService( 1907): New default network 101; checking time.
+12-30 13:09:29.604 D/ConnectivityService( 1907): Lingering NetworkAgentInfo [MOBILE (LTE) - 100] for 30000ms
+12-30 13:09:29.605 D/ConnectivityService( 1907): Sending DISCONNECTED broadcast for type 0 NetworkAgentInfo [MOBILE (LTE) - 100] isDefaultNetwork=true
+12-30 13:09:29.606 D/ConnectivityService( 1907): Sending CONNECTED broadcast for type 1 NetworkAgentInfo [WIFI () - 101] isDefaultNetwork=true
+12-30 13:09:29.615 I/GnssNetworkConnectivityHandler( 1907): updateNetworkState, state=CLOSED, connected=true, network=101, capabilities=[ Transports: WIFI Capabilities: NOT_METERED&INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VPN&VALIDATED&NOT_ROAMING&FOREGROUND&NOT_CONGESTED&NOT_SUSPENDED LinkUpBandwidth>=1048576Kbps LinkDnBandwidth>=1048576Kbps SignalStrength: -30 SSID: "AndroidWifi"], apn: null, availableNetworkCount: 2
+12-30 13:09:29.623 I/m.android.phon( 2291): Background young concurrent copying GC freed 18242(1467KB) AllocSpace objects, 4(208KB) LOS objects, 49% free, 1824KB/3584KB, paused 5.091ms total 17.940ms
+12-30 13:09:29.624 I/netd    ( 1664): bandwidthRemoveInterfaceQuota("radio0") <1.14ms>
+12-30 13:09:29.624 I/netd    ( 1664): bandwidthSetInterfaceQuota("radio0", 9223372036854775807) <0.51ms>
+12-30 13:09:29.625 I/netd    ( 1664): bandwidthSetGlobalAlert(2097152) <0.06ms>
+12-30 13:09:29.629 I/netd    ( 1664): bandwidthRemoveInterfaceQuota("radio0") <0.53ms>
+12-30 13:09:29.630 I/netd    ( 1664): bandwidthSetInterfaceQuota("radio0", 9223372036854775807) <0.43ms>
+12-30 13:09:29.631 I/netd    ( 1664): bandwidthSetGlobalAlert(2097152) <0.07ms>
+12-30 13:09:29.639 I/netd    ( 1664): trafficSwapActiveStatsMap() <39.42ms>
+12-30 13:09:29.639 I/netd    ( 1664): tetherGetStats() <0.42ms>
+12-30 13:09:29.647 D/ConnectivityService( 1907): Setting DNS servers for network 101 to [/10.0.2.3]
+12-30 13:09:29.647 D/DnsManager( 1907): setDnsConfigurationForNetwork(101, [10.0.2.3], [], 1800, 25, 8, 64, 0, 0, , [10.0.2.3])
+12-30 13:09:29.647 I/netd    ( 1664): DnsResolverService::setResolverConfiguration(101, [10.0.2.3], [], 1800, 25, 8, 64, 0, 0, [10.0.2.3], []) -> (0) (0.2ms)
+12-30 13:09:29.647 I/netd    ( 1664): setResolverConfiguration() <0.40ms>
+12-30 13:09:29.649 W/DnsTlsSocket( 1664): SSL_connect error 5, errno=111
+12-30 13:09:30.292 I/netd    ( 1664): networkAddRoute(101, "wlan0", "fec0::/64", "") <0.05ms>
+12-30 13:09:30.293 E/Netd    ( 1664): Error adding route ::/0 -> fe80::2 wlan0 to table 1003: File exists
+12-30 13:09:30.293 I/netd    ( 1664): networkAddRoute(101, "wlan0", "::/0", "fe80::2") <0.06ms>
+12-30 13:09:30.329 I/netd    ( 1664): trafficSwapActiveStatsMap() <35.09ms>
+12-30 13:09:30.330 I/netd    ( 1664): tetherGetStats() <0.44ms>
+12-30 13:09:33.832 D/Zygote  ( 1665): Forked child process 3480
+12-30 13:09:33.835 W/ndroid.keychai( 3480): Unexpected CPU variant for X86 using defaults: x86_64
+12-30 13:09:33.837 I/ActivityManager( 1907): Start proc 3480:com.android.keychain/1000 for service {com.android.keychain/com.android.keychain.KeyChainService}
+12-30 13:09:33.847 I/ActivityManager( 1907): Killing 2951:com.android.cellbroadcastreceiver/u0a63 (adj 985): empty #17
+12-30 13:09:33.848 I/ActivityManager( 1907): Killing 2841:com.android.calendar/u0a105 (adj 985): empty #18
+12-30 13:09:33.853 E/memtrack( 1907): Couldn't load memtrack module
+12-30 13:09:33.853 W/android.os.Debug( 1907): failed to get memory consumption info: -1
+12-30 13:09:33.858 I/ndroid.keychai( 3480): The ClassLoaderContext is a special shared library.
+12-30 13:09:33.864 E/memtrack( 1907): Couldn't load memtrack module
+12-30 13:09:33.864 W/android.os.Debug( 1907): failed to get memory consumption info: -1
+12-30 13:09:33.867 I/ActivityManager( 1907): Killing 3136:com.android.camera2/u0a115 (adj 985): empty #17
+12-30 13:09:33.870 E/memtrack( 1907): Couldn't load memtrack module
+12-30 13:09:33.870 W/android.os.Debug( 1907): failed to get memory consumption info: -1
+12-30 13:09:33.873 E/memtrack( 1907): Couldn't load memtrack module
+12-30 13:09:33.873 W/android.os.Debug( 1907): failed to get memory consumption info: -1
+12-30 13:09:33.874 E/memtrack( 1907): Couldn't load memtrack module
+12-30 13:09:33.874 W/android.os.Debug( 1907): failed to get memory consumption info: -1
+12-30 13:09:33.875 E/memtrack( 1907): Couldn't load memtrack module
+12-30 13:09:33.875 W/android.os.Debug( 1907): failed to get memory consumption info: -1
+12-30 13:09:33.876 E/memtrack( 1907): Couldn't load memtrack module
+12-30 13:09:33.876 W/android.os.Debug( 1907): failed to get memory consumption info: -1
+12-30 13:09:33.877 E/memtrack( 1907): Couldn't load memtrack module
+12-30 13:09:33.877 W/android.os.Debug( 1907): failed to get memory consumption info: -1
+12-30 13:09:33.878 E/memtrack( 1907): Couldn't load memtrack module
+12-30 13:09:33.878 W/android.os.Debug( 1907): failed to get memory consumption info: -1
+12-30 13:09:33.879 E/memtrack( 1907): Couldn't load memtrack module
+12-30 13:09:33.879 W/android.os.Debug( 1907): failed to get memory consumption info: -1
+12-30 13:09:33.880 E/memtrack( 1907): Couldn't load memtrack module
+12-30 13:09:33.880 W/android.os.Debug( 1907): failed to get memory consumption info: -1
+12-30 13:09:33.881 E/memtrack( 1907): Couldn't load memtrack module
+12-30 13:09:33.881 W/android.os.Debug( 1907): failed to get memory consumption info: -1
+12-30 13:09:33.881 E/memtrack( 1907): Couldn't load memtrack module
+12-30 13:09:33.882 W/android.os.Debug( 1907): failed to get memory consumption info: -1
+12-30 13:09:33.889 I/Zygote  ( 1665): Process 2841 exited due to signal 9 (Killed)
+12-30 13:09:33.889 I/Zygote  ( 1665): Process 2951 exited due to signal 9 (Killed)
+12-30 13:09:33.899 I/Zygote  ( 1665): Process 3136 exited due to signal 9 (Killed)
+12-30 13:09:33.903 I/ActivityManager( 1907): Killing 3162:com.android.contacts/u0a95 (adj 985): empty #17
+12-30 13:09:33.929 I/libprocessgroup( 1907): Successfully killed process cgroup uid 10063 pid 2951 in 80ms
+12-30 13:09:33.929 I/libprocessgroup( 1907): Successfully killed process cgroup uid 10105 pid 2841 in 0ms
+12-30 13:09:33.929 I/libprocessgroup( 1907): Successfully killed process cgroup uid 10115 pid 3136 in 0ms
+12-30 13:09:33.939 I/Zygote  ( 1665): Process 3162 exited due to signal 9 (Killed)
+12-30 13:09:33.969 I/libprocessgroup( 1907): Successfully killed process cgroup uid 10095 pid 3162 in 39ms
+12-30 13:09:45.197 W/AlarmManager( 1907): Unrecognized alarm listener com.android.server.wifi.WifiConfigStore$2@2de9405
+12-30 13:09:45.204 D/WifiConfigStore( 1907): Writing to stores completed in 7 ms.
+12-30 13:09:47.455 W/Telecom ( 1907): Logging: Stale Sessions Cleaned:
+12-30 13:09:47.455 W/Telecom ( 1907): CM.CCCR@ADg
+12-30 13:09:47.455 W/Telecom ( 1907): 	CM.CCCR->CM.UECNT@ADg
+12-30 13:09:47.455 W/Telecom ( 1907): 		CM.CCCR->CM.UECNT@ADg
+12-30 13:09:47.455 W/Telecom ( 1907): 			CM.CCCR->CM.UECNT->CM.CCCR->CM.UECNT@ADg
+12-30 13:09:48.853 D/gralloc_ranchu( 1701): gralloc_alloc: Creating ashmem region of size 823296
+12-30 13:09:48.857 I/hwservicemanager( 1567): getTransport: Cannot find entry android.hardware.graphics.mapper@3.0::IMapper/default in either framework or device manifest.
+12-30 13:09:48.857 W/Gralloc3( 3509): mapper 3.x is not supported
+12-30 13:09:48.860 D/HostConnection( 3509): createUnique: call
+12-30 13:09:48.861 D/HostConnection( 3509): HostConnection::get() New Host Connection established 0x7b3fac5cc5a0, tid 3509
+12-30 13:09:48.862 D/HostConnection( 3509): HostComposition ext ANDROID_EMU_CHECKSUM_HELPER_v1 ANDROID_EMU_native_sync_v2 ANDROID_EMU_dma_v1 ANDROID_EMU_direct_mem ANDROID_EMU_host_composition_v1 ANDROID_EMU_host_composition_v2 ANDROID_EMU_vulkan ANDROID_EMU_deferred_vulkan_commands ANDROID_EMU_vulkan_create_resources_with_requirements ANDROID_EMU_vulkan_free_memory_sync ANDROID_EMU_vulkan_shader_float16_int8 ANDROID_EMU_vulkan_async_queue_submit ANDROID_EMU_sync_buffer_data ANDROID_EMU_vulkan_async_qsri ANDROID_EMU_hwc_color_transform ANDROID_EMU_hwc_display_power_mode GL_OES_EGL_image_external_essl3 GL_OES_vertex_array_object GL_KHR_texture_compression_astc_ldr ANDROID_EMU_host_side_tracing ANDROID_EMU_gles_max_version_3_0 
+12-30 13:09:48.863 D/eglCodecCommon( 3509): allocate: Ask for block of size 0x1000
+12-30 13:09:48.863 D/eglCodecCommon( 3509): allocate: ioctl allocate returned offset 0x3fff28000 size 0x2000
+12-30 13:09:48.865 D/eglCodecCommon( 3509): allocate: Ask for block of size 0xc9000
+12-30 13:09:48.865 D/eglCodecCommon( 3509): allocate: ioctl allocate returned offset 0x3ffe60000 size 0xca000

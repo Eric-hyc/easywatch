@@ -1,0 +1,6 @@
+ANDROID_AVD_HOME=/home/runner/.android/avd
+test
+emulator pid=2454
+BOOT_OK 耗时约 10 秒
+boot_completed=1
+x86_64

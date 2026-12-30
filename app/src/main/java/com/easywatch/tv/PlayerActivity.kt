@@ -175,9 +175,10 @@ class PlayerActivity : AppCompatActivity() {
             return "网络异常"
         }
         return when (error.errorCode) {
-            PlaybackException.ERROR_CODE_IO_TIMEOUT -> "连接超时"
+            PlaybackException.ERROR_CODE_IO_NETWORK_CONNECTION_TIMEOUT,
+            PlaybackException.ERROR_CODE_TIMEOUT -> "连接超时"
             PlaybackException.ERROR_CODE_IO_NETWORK_CONNECTION_FAILED -> "网络连接失败"
-            PlaybackException.ERROR_CODE_IO_BAD_HTTP_STATUS_CODE -> "服务器拒绝"
+            PlaybackException.ERROR_CODE_IO_BAD_HTTP_STATUS -> "服务器拒绝"
             PlaybackException.ERROR_CODE_PARSING_MANIFEST_MALFORMED -> "地址无效"
             PlaybackException.ERROR_CODE_DECODER_INIT_FAILED,
             PlaybackException.ERROR_CODE_DECODER_QUERY_FAILED -> "设备解码不支持"

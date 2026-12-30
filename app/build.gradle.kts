@@ -11,8 +11,8 @@ android {
         applicationId = "com.easywatch.tv"
         minSdk = 21
         targetSdk = 34
-        versionCode = 5
-        versionName = "1.4"
+        versionCode = 6
+        versionName = "1.5"
     }
 
     // 签名:仓库里有 keystore 就用它签名 release;没有则用自动生成的 debug 密钥,

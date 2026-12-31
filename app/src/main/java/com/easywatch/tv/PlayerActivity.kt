@@ -74,8 +74,8 @@ class PlayerActivity : AppCompatActivity() {
         val httpDataSource = DefaultHttpDataSource.Factory()
             .setUserAgent(UA)
             .setAllowCrossProtocolRedirects(true)
-            .setConnectTimeoutMs(6_000)
-            .setReadTimeoutMs(10_000)
+            .setConnectTimeoutMs(4_000)
+            .setReadTimeoutMs(8_000)
 
         val renderersFactory = DefaultRenderersFactory(this)
             .setExtensionRendererMode(DefaultRenderersFactory.EXTENSION_RENDERER_MODE_PREFER)

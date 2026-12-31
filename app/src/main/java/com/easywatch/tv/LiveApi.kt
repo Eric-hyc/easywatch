@@ -26,8 +26,8 @@ object LiveApi {
                 .joinToString("") { "%02x".format(it) }
             val conn = URL("$HOST?cityId=5A&playId=$playId&relativeId=$playId&type=1")
                 .openConnection() as HttpURLConnection
-            conn.connectTimeout = 6000
-            conn.readTimeout = 8000
+            conn.connectTimeout = 4000
+            conn.readTimeout = 5000
             conn.requestMethod = "GET"
             conn.setRequestProperty("appId", APP_ID)
             conn.setRequestProperty("sign", sign)
